@@ -28,6 +28,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...sub("moderari", ["", "/ko"]),
     ...sub("wren", ["", "/ko", "/ja", "/es", "/fr", "/it", "/pt", "/privacy", "/ko/privacy", "/support"]),
     ...sub("stilla", ["", "/privacy", "/support"]),
+    // mMDd is its own Vercel project with no sitemap of its own.
+    ...sub("mmdd", ["", "/privacy"]),
   ];
 
   const appPages = allApps.flatMap((app) => {
