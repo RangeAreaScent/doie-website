@@ -73,3 +73,34 @@ body {
     }
   }
 }
+
+/* Stilla Writer page: the app's atmospheres drift slowly, as in the app. */
+@keyframes stilla-drift {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+.stilla-drift {
+  background-size: 180% 180%;
+  animation: stilla-drift 48s ease-in-out infinite;
+}
+@keyframes stilla-caret {
+  50% {
+    opacity: 0;
+  }
+}
+.stilla-caret {
+  animation: stilla-caret 1.1s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stilla-drift,
+  .stilla-caret {
+    animation: none;
+  }
+}
