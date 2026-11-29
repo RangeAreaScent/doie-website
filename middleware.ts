@@ -56,5 +56,6 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   // Skip Next internals + static files that don't need URL rewriting.
-  matcher: ["/((?!_next/static|_next/image|api/|favicon.ico).*)"],
+  // robots.txt is shared, so every subdomain serves the root file.
+  matcher: ["/((?!_next/static|_next/image|api/|favicon.ico|robots.txt).*)"],
 };

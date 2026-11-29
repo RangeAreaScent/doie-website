@@ -1,12 +1,11 @@
 import type { MetadataRoute } from "next";
 import { company } from "../content/company";
 
-// Disallow crawling while the site is still launch-prep (most apps are
-// Coming-soon placeholders, unreviewed copy). Flip `allow` back to "/" once
-// store URLs + real screenshots are in for at least the ready apps.
+// Crawling is open (launch, 2026-11-29). Subdomains serve this same file
+// (middleware skips robots.txt).
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", disallow: "/" },
+    rules: { userAgent: "*", allow: "/" },
     sitemap: `${company.baseUrl}/sitemap.xml`,
   };
 }
