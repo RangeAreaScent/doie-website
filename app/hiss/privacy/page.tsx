@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { LegalShell } from "../../../components/legal/LegalShell";
 import { company } from "../../../content/company";
 
-export const metadata: Metadata = { title: "HiSS — Privacy Policy" };
+export const metadata: Metadata = {
+  title: "HiSS — Privacy Policy",
+  alternates: { canonical: "https://hiss.doie.cc/privacy" },
+};
 
 const LAST_UPDATED = "July 29, 2026";
 

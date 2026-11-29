@@ -13,18 +13,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: path === "" ? 1 : 0.3,
   }));
-  // HiSS lives on its own subdomain (hiss.doie.cc). If a dedicated sitemap
-  // is wanted for that origin later, add app/hiss/sitemap.ts.
+  // Products on their own subdomains. The Search Console property is the whole
+  // doie.cc domain, so one sitemap may list every subdomain.
+  const sub = (host: string, paths: string[]) =>
+    paths.map((path) => ({
+      url: `https://${host}.doie.cc${path}`,
+      changeFrequency: "monthly" as const,
+      priority: path === "" ? 0.9 : 0.3,
+    }));
+  const subdomainPages = [
+    ...sub("hearloop", ["", "/privacy", "/support"]),
+    ...sub("hiss", ["", "/privacy"]),
+    ...sub("lootmarker", [""]),
+    ...sub("moderari", ["", "/ko"]),
+    ...sub("wren", ["", "/ko", "/ja", "/es", "/fr", "/it", "/pt", "/privacy", "/ko/privacy", "/support"]),
+    ...sub("stilla", ["", "/privacy", "/support"]),
+  ];
 
   const appPages = allApps.flatMap((app) => {
     const root = `${base}/snap/${app.slug}`;
     return [
-      { url: `${root}/`, changeFrequency: "monthly" as const, priority: 0.8 },
+      { url: root, changeFrequency: "monthly" as const, priority: 0.8 },
       { url: `${root}/privacy`, changeFrequency: "yearly" as const, priority: 0.2 },
       { url: `${root}/terms`, changeFrequency: "yearly" as const, priority: 0.2 },
       { url: `${root}/support`, changeFrequency: "yearly" as const, priority: 0.2 },
     ];
   });
 
-  return [...staticPages, ...appPages];
+  return [...staticPages, ...subdomainPages, ...appPages];
 }

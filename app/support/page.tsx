@@ -3,7 +3,10 @@ import { companySupport } from "../../content/legal";
 import { LegalShell } from "../../components/legal/LegalShell";
 import { SupportMailTool } from "../../components/legal/SupportMailTool";
 
-export const metadata: Metadata = { title: "DOIE — Support" };
+export const metadata: Metadata = {
+  title: "DOIE — Support",
+  alternates: { canonical: "https://doie.cc/support" },
+};
 
 export default function Page() {
   const doc = companySupport();

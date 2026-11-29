@@ -33,6 +33,7 @@ export async function generateMetadata({
     title: app.seo.title,
     description: app.seo.description,
     keywords: app.seo.keywords,
+    alternates: { canonical: `https://doie.cc/snap/${app.slug}` },
     openGraph: {
       title: app.seo.title,
       description: app.seo.description,

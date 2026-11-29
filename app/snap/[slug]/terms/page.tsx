@@ -16,7 +16,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const app = getApp(slug);
   if (!app) return {};
-  return { title: `${app.name} — Terms of Use` };
+  return {
+    title: `${app.name} — Terms of Use`,
+    alternates: { canonical: `https://doie.cc/snap/${app.slug}/terms` },
+  };
 }
 
 export default async function Page({

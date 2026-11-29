@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
@@ -351,9 +352,30 @@ function ProductGroup({
   );
 }
 
+export const metadata: Metadata = {
+  alternates: { canonical: company.baseUrl },
+};
+
+// Organization structured data, so search engines can tie doie.cc and its
+// product subdomains to one company.
+const ORGANIZATION_LD = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: company.legalName,
+  alternateName: "Dynamics Of Interface Engineering",
+  url: company.baseUrl,
+  logo: `${company.baseUrl}/apple-icon.png`,
+  email: company.contactEmail,
+  address: { "@type": "PostalAddress", addressRegion: "GA", addressCountry: "US" },
+};
+
 export default function CompanyHome() {
   return (
     <main className="min-h-screen" style={brand}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_LD) }}
+      />
       <header className="sticky top-0 z-50 border-b border-[var(--color-line)] bg-[var(--color-paper)]/90 backdrop-blur">
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-6 py-4 sm:px-8">
           <Link href="/" className={`flex min-h-11 items-center ${FOCUS}`}>
