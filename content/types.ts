@@ -80,6 +80,7 @@ export interface AppContent {
     /** Optional Mac-window shot. Present → hero shows an iPhone + Mac composite. */
     desktopShot?: string;
     ctaNote: string; // fine print under the CTA, e.g. "Free · No ads · iPhone (iOS 18+)"
+    downloadNote?: string; // optional install hint under the CTA row
   };
 
   // --- sections -------------------------------------------------------------

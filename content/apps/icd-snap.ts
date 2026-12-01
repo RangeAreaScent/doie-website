@@ -27,6 +27,8 @@ export const icdSnap: AppContent = {
     heroShotAlt:
       "ICD Snap search screen showing live ICD-10 results as you type",
     ctaNote: "Free · No ads · No account · iPhone, Mac & Windows",
+    downloadNote:
+      "Windows: if SmartScreen shows a warning, choose More info, then Run anyway.",
   },
 
   trustBar: [
@@ -181,16 +183,15 @@ export const icdSnap: AppContent = {
   },
 
   downloads: [
-    { platform: "iOS", channel: "app-store" },
-    {
-      platform: "macOS",
-      channel: "direct",
-      url: "https://github.com/RangeAreaScent/ICD-Snap-Desktop/releases/download/v1.0.3/ICD.Snap_1.0.3_universal.dmg",
-    },
+    // Universal Purchase id. The Mac build is in App Store review; once it is
+    // live, give the Mac entry the same url. The direct DMG is retired.
+    { platform: "iOS", channel: "app-store", url: "https://apps.apple.com/us/app/icd-snap-search-save-icd-10/id6801937357" },
+    { platform: "macOS", channel: "mac-app-store" },
+    // Built from the private source by the public ICD-Snap-releases repo.
     {
       platform: "Windows",
       channel: "direct",
-      url: "https://github.com/RangeAreaScent/ICD-Snap-Desktop/releases/download/v1.0.3/ICD.Snap_1.0.3_x64-setup.exe",
+      url: "https://github.com/RangeAreaScent/ICD-Snap-releases/releases/download/v1.0.3/ICD.Snap_1.0.3_x64-setup.exe",
     },
   ],
 

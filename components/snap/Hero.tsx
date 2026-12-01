@@ -33,6 +33,11 @@ export function Hero({ app }: { app: AppContent }) {
                 Features →
               </a>
             </div>
+            {hero.downloadNote && (
+              <p className="code-mono mt-2 text-[12px] text-[var(--color-ink-soft)]">
+                {hero.downloadNote}
+              </p>
+            )}
           </div>
         </div>
 
