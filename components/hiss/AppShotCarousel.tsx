@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
 
 // Screenshot carousel: the visual on the left flanked by hairline chevrons (no
 // boxes, no bg — pure chevron marks that nudge on hover, in the Apple / Notion /
@@ -22,58 +21,31 @@ type Slide = {
 
 const SLIDES: Slide[] = [
   {
-    label: "Main",
+    label: "Record",
     title: "Press REC. The stamp is already voicing.",
     body:
-      "No warm-up. The date, time, and label render in parallel with the mic — the file is stamped by the time you stop.",
-    image: "/hiss/screenshots/main.png",
-    width: 900,
-    height: 1749,
+      "No warm-up. The date, time and label are spoken into the start of the file while the mic is already recording.",
+    image: "/hiss/phones/s1_recording_default.png",
+    width: 722,
+    height: 1486,
   },
   {
-    label: "Backlog",
-    title: "Transcripts inline. Search across everything.",
+    label: "Words",
+    title: "Listen back, and the words follow along.",
     body:
-      "One-line preview under each recording. Tap to play — the box expands to a scrollable 4-line window. Search hits filenames, labels, cities, and transcript text.",
-    image: "/hiss/screenshots/backlog.png",
-    width: 900,
-    height: 1815,
+      "The sentence you are hearing lights up. Tap any sentence to jump to that moment. The text is made on your iPhone.",
+    image: "/hiss/phones/s4_detail_default.png",
+    width: 722,
+    height: 1486,
   },
   {
-    label: "Transcribe",
-    title: "Every word, turned into text on your device.",
+    label: "Log",
+    title: "A calendar, labels and search.",
     body:
-      "Transcription runs on-device, so your audio stays on your iPhone. The transcript sits right under the recording it came from.",
-    image: "/hiss/screenshots/transcribe.png",
-    width: 900,
-    height: 308,
-  },
-  {
-    label: "Share",
-    title: "Send it anywhere.",
-    body:
-      "Export as audio, text, or Markdown, or copy the transcript straight into Obsidian or Notes.",
-    image: "/hiss/screenshots/share.png",
-    width: 900,
-    height: 798,
-  },
-  {
-    label: "Space",
-    title: "Less space. Still clear.",
-    body:
-      "Light AAC files fit more recordings in the same space as Apple's Voice Memos. In a test of 100 one-minute recordings, HiSS used 28 MB against 47 MB.",
-    image: "/hiss/screenshots/space.png",
-    width: 720,
-    height: 1096,
-  },
-  {
-    label: "Settings",
-    title: "Pick the voice, the language, the theme.",
-    body:
-      "Enhanced or Premium iOS voices for the stamp. Stamp language and transcription language chosen independently.",
-    image: "/hiss/screenshots/settings.png",
-    width: 900,
-    height: 1815,
+      "Days you recorded are marked. Filter by label A to D, or search by label, time, city, or the words you said.",
+    image: "/hiss/phones/s3_log_all.png",
+    width: 722,
+    height: 1486,
   },
 ];
 
@@ -141,7 +113,7 @@ export function AppShotCarousel() {
 
           {/* Swipe left/right on the visual to change slides. */}
           <div
-            className={`flex h-[340px] w-[230px] touch-pan-y select-none items-center justify-center transition-opacity duration-200 sm:h-[430px] sm:w-[340px] ${opacityCls}`}
+            className={`flex h-[440px] w-[230px] touch-pan-y select-none items-center justify-center transition-opacity duration-200 sm:h-[560px] sm:w-[340px] ${opacityCls}`}
             onPointerDown={(e) => {
               startX.current = e.clientX;
             }}
@@ -155,16 +127,15 @@ export function AppShotCarousel() {
               startX.current = null;
             }}
           >
-            <Image
+            {/* Lossless PNG from the app, shown unmodified. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src={slide.image}
               alt={slide.title}
               width={slide.width}
               height={slide.height}
-              quality={90}
-              sizes="(max-width: 640px) 230px, 340px"
               draggable={false}
               className="h-auto max-h-full w-auto max-w-full"
-              style={{ filter: "drop-shadow(0 12px 24px rgba(10, 10, 10, 0.22))" }}
             />
           </div>
 

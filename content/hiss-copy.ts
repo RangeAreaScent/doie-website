@@ -1,8 +1,10 @@
 // All HiSS marketing-page prose. Rendered by components/hiss/HissPage.tsx.
 // Source language is English. Product / technical names stay in English by
 // design: Apple Speech, Enhanced, Premium, AAC, TTS, iCloud, Markdown, CSV.
-// WhisperKit ships in the app but is hidden from users (Apple Speech is the
-// sole engine on the marketing surface) — don't reintroduce it into copy.
+// WhisperKit ships in the app but is unused and hidden from users (Apple Speech
+// is the only engine on the marketing surface): never put it in the copy.
+// Facts checked against the HiSS 1.0.5 code (2026-12-03). No prices, no
+// comparisons with other apps, never personify the app.
 
 export type Lang = "en";
 
@@ -16,12 +18,11 @@ export const ALTERNATES: Record<string, string> = {
   en: "/hiss",
 };
 
+type Chip = { name: string; premium: boolean };
+
 type Copy = {
-  // Meta
   metaTitle: string;
   metaDescription: string;
-
-  // Nav
   navDownload: string;
 
   // Hero
@@ -29,25 +30,54 @@ type Copy = {
   heroSlogan: string[];
   heroTitleA: string;
   heroTitleB: string;
-  heroSub: string;
-  ctaDownload: string;
   ctaHow: string;
 
   // Spec strip
   spec: string[];
 
+  // Why HiSS (the idea)
+  ideaKicker: string;
+  ideaTitle: string;
+  ideaLead: string;
+  ideaItems: { t: string; b: string }[];
+  ideaClose: string[];
+
   // Product shots
   appKicker: string;
   appTitle: string;
-  appIntro: string;
 
-  // What's different — 4 cards
+  // Use cases
+  useKicker: string;
+  useTitle: string;
+  useIntro: string;
+  useCases: { t: string; b: string }[];
+  useFoot: string;
+
+  // What's different
   diffKicker: string;
   diffTitle: string;
   diffIntro: string;
   diffCards: { t: string; b: string }[];
 
-  // Features — 4 rows with objects
+  // The stamp
+  stampKicker: string;
+  stampTitle: string;
+  stampBody: string;
+  stampPoints: { t: string; b: string }[];
+  stampAlt: string;
+
+  // Design: video, themes, meters
+  charKicker: string;
+  charTitle: string;
+  charBody: string[];
+  themesLabel: string;
+  metersLabel: string;
+  videoNote: string;
+  videoAlt: string;
+  themes: Chip[];
+  meters: Chip[];
+
+  // Features
   featKicker: string;
   featTitle: string;
   featIntro: string;
@@ -58,27 +88,11 @@ type Copy = {
   howTitle: string;
   howIntro: string;
 
-  // Multilingual
-  mlKicker: string;
-  mlTitle: string;
-  mlIntro: string;
-
-  // Export
-  exKicker: string;
-  exTitle: string;
-  exIntro: string;
-
-  // The Stamp (light section)
-  stampKicker: string;
-  stampTitle: string;
-  stampBody: string;
-  stampPoints: { t: string; b: string }[];
-
-  // Use Cases
-  useKicker: string;
-  useTitle: string;
-  useIntro: string;
-  useCases: { t: string; b: string }[];
+  // iPhone Duo
+  duoKicker: string;
+  duoTitle: string;
+  duoBody: string;
+  duoAlt: string;
 
   // Premium
   premKicker: string;
@@ -91,125 +105,71 @@ type Copy = {
   privKicker: string;
   privTitle: string;
   privBody: string;
+  privLink: string;
 
   // Download
   dlKicker: string;
   dlTitle: string;
   dlBody: string;
   dlDownloadLabel: string;
-  dlRequiresLabel: string;
+  dlFreeLabel: string;
   dlFree: string;
 
-  // Footer
   footerTagline: string;
 };
 
 export const COPY: Record<Lang, Copy> = {
   en: {
-    metaTitle: "HiSS — Voice memos with context, on-device.",
+    metaTitle: "HiSS: A voice recorder to keep close",
     metaDescription:
-      "A voice recorder that speaks the date, time, and label into every take — then transcribes on-device with Apple Speech. Light AAC files. No account.",
-
+      "A voice recorder to keep close. For passing thoughts, everyday sounds, and the things you want to remember. Free for iPhone.",
     navDownload: "Download",
 
-    heroKicker: "iOS · Voice recorder",
+    heroKicker: "iPhone · Voice recorder",
     heroSlogan: ["Press.", "Record.", "Stamped.", "Organized."],
-    heroTitleA: "Every take,",
-    heroTitleB: "already labeled.",
-    heroSub:
-      "HiSS speaks the date, time, and label into the start of every recording, then transcribes it on-device. Light AAC files, no account, no cloud round-trip.",
-    ctaDownload: "Get it on iOS",
+    heroTitleA: "A voice recorder",
+    heroTitleB: "to keep close.",
     ctaHow: "How it works",
 
     spec: [
-      "iOS 16+",
+      "iPhone and iPhone Duo",
       "AAC · tuned for size & clarity",
-      "≈ 140 KB / 30 s",
+      "About 140 KB / 30 s",
       "On-device transcription",
       "No account",
       "No analytics",
     ],
 
+    ideaKicker: "Why HiSS",
+    ideaTitle: "Some things are easier to say than write down.",
+    ideaLead:
+      "A thought on your way home. Something you heard and wanted to remember. A little piece of an otherwise ordinary day.",
+    ideaItems: [
+      {
+        t: "A good pen",
+        b: "Some people write more because they own one.",
+      },
+      {
+        t: "A camera you like",
+        b: "Some notice more because they carry it with them.",
+      },
+      {
+        t: "A notebook you love",
+        b: "It makes you want to write something down, even when nothing special is happening.",
+      },
+    ],
+    ideaClose: [
+      "HiSS hopes to be that kind of thing. Not an app you open because you have something to record, but one that makes you record a little more, because it's there.",
+      "And it feels good to use, too.",
+    ],
+
     appKicker: "The app",
     appTitle: "A voice memo with a stamp baked in.",
-    appIntro:
-      "The date, year, time, and label are spoken into the file itself. Weeks later, you don't need the filename — the recording tells you when and what it was.",
-
-    diffKicker: "What makes it different",
-    diffTitle: "The plain voice recorder, upgraded quietly.",
-    diffIntro:
-      "Every feature earns its place. No gradients, no glow, no signup. Just the parts a voice memo actually needs — plus a few that turn a folder of clips into a searchable archive.",
-    diffCards: [
-      {
-        t: "Spoken stamps, in the audio",
-        b: "Date · year · time · label are TTS-rendered into the head of the file. No manual labeling later.",
-      },
-      {
-        t: "Transcription, on device",
-        b: "Apple Speech — the same engine built into iOS — transcribes on-device. No network call, no account. English, Korean, Japanese, Chinese.",
-      },
-      {
-        t: "Multiple export formats",
-        b: "Audio, plain text, Markdown for Obsidian/Notion, CSV for spreadsheets — or copy the transcript straight to your clipboard.",
-      },
-      {
-        t: "Light and private",
-        b: "≈ 140 KB per 30 s. No account, no analytics, nothing leaves the phone. Interruptions auto-save.",
-      },
-    ],
-
-    featKicker: "Features",
-    featTitle: "Built like an instrument, not an app you swipe past.",
-    featIntro:
-      "The whole app follows one rule — every screen must answer a real recording question. Duration. Label. Location. Language. Nothing decorative.",
-    features: [
-      {
-        t: "Instant capture with stamped context",
-        b: "Press REC. The date, time, and label are spoken into the start of the file while the mic is already recording. No warm-up, no dialog.",
-      },
-      {
-        t: "Transcripts you can trust, in your language",
-        b: "Apple Speech — the same on-device engine built into iOS — turns every recording into text. No network call, no account. Force English, Korean, Japanese, or Chinese for accuracy, or let it auto-detect. Long recordings save partial results if anything interrupts.",
-      },
-      {
-        t: "Voices in your language, not just English",
-        b: "The stamp speaks your device language automatically, using downloaded Enhanced or Premium iOS voices. Korean, Japanese, Chinese, and English are all first-class.",
-      },
-      {
-        t: "Export as audio, text, Markdown, or CSV",
-        b: "Multi-select, then pick a format — or skip the file and copy the transcript straight to your clipboard. Markdown drops into Obsidian, Bear, or Notion with frontmatter and tags; link it from a daily note and it's just another connected part of your vault. CSV opens in Numbers or imports into a database.",
-      },
-    ],
-
-    howKicker: "How it works",
-    howTitle: "One tap. The rest is baked in.",
-    howIntro:
-      "The stamp is rendered while the mic is capturing — no serial dialog. Everything merges to a single AAC file, then transcription runs in the background if you want it to.",
-
-    mlKicker: "Languages",
-    mlTitle: "Speaks and hears your language.",
-    mlIntro:
-      "Auto-detect uses the device locale. Or force a language for the TTS stamp and the transcription independently — helpful when your device is Korean but you're recording an English lecture.",
-
-    exKicker: "Export",
-    exTitle: "Take the recording — and its text.",
-    exIntro:
-      "Long-press to enter multi-select, pick a format — audio, text, Markdown, CSV, or copy straight to your clipboard. Markdown drops into your Obsidian vault ready to link from a daily note or whatever you're already working on.",
-
-    stampKicker: "The stamp",
-    stampTitle: "Filename dies. The voice doesn't.",
-    stampBody:
-      "You choose what gets voiced — Date, Year, Time, Label. HiSS speaks it into the first second of the file. Rename it, move it, hand it to someone in a year — the recording still tells you when it was, what it was for, and where it happened. No metadata to lose.",
-    stampPoints: [
-      { t: "You choose", b: "Toggle Date / Year / Time / Label per session." },
-      { t: "In the audio", b: "The stamp is baked into the .m4a, not the file metadata." },
-      { t: "Review by ear", b: "Skim months of memos in seconds — the stamp is the anchor." },
-    ],
 
     useKicker: "Use cases",
     useTitle: "For people who log by voice.",
     useIntro:
-      "The stamp turns voice memos into a scannable timeline. Light AAC files (~140 KB per 30 s) make daily use guilt-free — a year of hourly notes fits comfortably on your phone.",
+      "The stamp turns voice memos into a scannable timeline. Light AAC files make daily use easy, so there is one less reason to think twice before hitting record.",
     useCases: [
       {
         t: "Hourly work logs",
@@ -217,51 +177,156 @@ export const COPY: Record<Lang, Copy> = {
       },
       {
         t: "Fieldwork",
-        b: "Observations with real-time and city name baked in — no manual timestamping, no writing while gloved or muddy.",
+        b: "Observations with the time spoken at the start and the city noted. No manual timestamping, no writing while gloved or muddy.",
       },
       {
         t: "Research notes",
-        b: "Interview snippets, lab observations, half-formed hypotheses. Later, search by phrase across the whole archive.",
+        b: "Interview snippets, lab observations, half-formed hypotheses. Later, search for the words you said.",
       },
       {
         t: "Travel",
-        b: "Turn Location on — the city gets stamped into every clip. Retrace a trip by sound months after you're home.",
+        b: "Turn Location on and the city is saved with every clip. Retrace a trip by sound, months after you're home.",
       },
       {
         t: "Everyday",
-        b: "≈ 140 KB per 30 s. Record freely — a full year of daily memos fits in under 50 MB.",
+        b: "About 28 MB for a hundred one-minute recordings.* Record freely, and let your recordings pile up.",
+      },
+    ],
+    useFoot: "* Based on 100 × 1-minute recordings.",
+
+    diffKicker: "What makes it different",
+    diffTitle: "The plain voice recorder, upgraded quietly.",
+    diffIntro:
+      "Every feature earns its place. No signup, no clutter. Just the parts a voice memo needs, plus a few that turn a folder of clips into an archive you can find things in.",
+    diffCards: [
+      {
+        t: "Spoken stamps, in the audio",
+        b: "Date, year, time and label are spoken into the start of the file. No manual labeling later.",
+      },
+      {
+        t: "Transcription, on device",
+        b: "Apple's speech recognition turns recordings into text on your iPhone. English, Korean, Japanese and Chinese.",
+      },
+      {
+        t: "Take it anywhere",
+        b: "Audio, plain text, Markdown for Obsidian, Bear or Notion, CSV for spreadsheets, or copy the transcript to your clipboard.",
+      },
+      {
+        t: "Light and private",
+        b: "About 140 KB per 30 s. No account, no analytics. If a call or alarm interrupts a recording, it is saved up to that point.",
       },
     ],
 
-    premKicker: "Premium · $4.99",
-    premTitle: "One tap unlocks the extras.",
+    stampKicker: "The stamp",
+    stampTitle: "Filename dies. The voice doesn't.",
+    stampBody:
+      "You choose what gets voiced: Date, Year, Time, Label. HiSS speaks it into the first seconds of the file. Rename it, move it, hand it to someone in a year, and the recording still tells you when it was and what it was for. No metadata to lose.",
+    stampPoints: [
+      { t: "You choose", b: "Turn Date, Year, Time and Label on or off." },
+      { t: "In the audio", b: "The stamp is part of the .m4a, not the file metadata." },
+      { t: "Review by ear", b: "Skim months of memos in seconds. The stamp is the anchor." },
+    ],
+    stampAlt:
+      "The stamp keys DATE, YEAR, TIME and LABEL, and the four label keys A to D, named journal, idea, meeting and language.",
+
+    charKicker: "Design",
+    charTitle: "It feels like using a real recorder.",
+    charBody: [
+      "A brushed-metal body. Keycap buttons that react the moment you press them. A recessed display, and a frequency meter that moves with your voice across a slotted grille.",
+      "There's something satisfying about using a real recorder. HiSS brings a little of that to your iPhone.",
+    ],
+    themesLabel: "Five themes",
+    metersLabel: "Five meters",
+    videoNote:
+      "In the clip, themes and meters other than Default and Slots are Premium.",
+    videoAlt: "The recorder in use: keys, display and meter.",
+    themes: [
+      { name: "Default", premium: false },
+      { name: "Mech", premium: true },
+      { name: "Ember", premium: true },
+      { name: "Dusk", premium: true },
+      { name: "Iris", premium: true },
+    ],
+    meters: [
+      { name: "Slots", premium: false },
+      { name: "Vertical", premium: true },
+      { name: "Dots", premium: true },
+      { name: "Blocks", premium: true },
+      { name: "CRT", premium: true },
+    ],
+
+    featKicker: "Features",
+    featTitle: "Built like an instrument, not an app you swipe past.",
+    featIntro:
+      "Every screen answers a real recording question: how long, which label, what was said, where it went.",
+    features: [
+      {
+        t: "Instant capture with stamped context",
+        b: "Press REC. The date, time and label are spoken into the start of the file while the mic is already recording. No warm-up, no dialog.",
+      },
+      {
+        t: "Sometimes you'd rather read a recording than listen to it",
+        b: "HiSS turns your recordings into text on your iPhone, using Apple's speech recognition. Your audio doesn't leave your device for transcription. Listen back and the sentence you are hearing lights up; tap any sentence to jump to that moment.",
+      },
+      {
+        t: "A little less to organize",
+        b: "A calendar remembers the days you recorded. Labels keep related recordings together. Search finds a recording by its label, time, city, or the words you said.",
+      },
+      {
+        t: "Your recordings don't have to live in HiSS",
+        b: "Export audio, plain text, Markdown or CSV. Markdown drops into Obsidian, Bear or Notion with tags, and CSV opens in Numbers or Excel. Or simply copy what you need.",
+      },
+    ],
+
+    howKicker: "How it works",
+    howTitle: "One tap. The rest is baked in.",
+    howIntro:
+      "The stamp is spoken while the mic is already capturing, so there is no dialog in between. Everything is saved as one AAC file, then transcription runs in the background if you want it.",
+
+    duoKicker: "iPhone Duo",
+    duoTitle: "More room on iPhone Duo.",
+    duoBody:
+      "Unfold your iPhone Duo and the recorder stays on the right, with Log and Settings on the left. Fold it and it's the same recorder on one screen.",
+    duoAlt:
+      "iPhone Duo unfolded: the Log calendar on the left and the recorder on the right.",
+
+    premKicker: "Premium",
+    premTitle: "If you love using HiSS.",
     premIntro:
-      "The core is free — recording, stamping, on-device transcription with Apple Speech, TTS stamps in every language, and every export format: audio, text, Markdown, CSV, or straight to your clipboard. Premium is purely the finish.",
+      "Recording, voice stamps, on-device transcription and every export format are free. If HiSS finds a place in your everyday life, Premium is an optional way to support its development, with a thank-you in return.",
     premBenefits: [
       {
-        t: "Four additional themes",
-        b: "Mono · Iris · Ember · Dusk. Alternate personalities for the same instrument.",
+        t: "Four more themes",
+        b: "Mech, Ember, Dusk and Iris. Other personalities for the same recorder.",
+        badge: "Premium",
       },
       {
-        t: "iCloud Sync",
-        b: "Your recordings and transcripts on every device signed into your Apple ID.",
+        t: "Four more meters",
+        b: "Vertical, Dots, Blocks and CRT, in the colors of your theme.",
+        badge: "Premium",
+      },
+      {
+        t: "iCloud sync",
+        b: "Your recordings and their details on every iPhone signed in to your iCloud account.",
+        badge: "Premium",
       },
     ],
-    premFree: "One-time $4.99. No subscription. No account.",
+    premFree: "Premium is a paid in-app purchase. One purchase, no subscription.",
 
     privKicker: "Privacy",
-    privTitle: "Nothing leaves the phone unless you share it.",
+    privTitle: "A private place.",
     privBody:
-      "Recordings live in the app's own storage. Transcription runs locally via Apple Speech — no network call, no account, no telemetry. If a phone call or alarm interrupts a session, the file is saved up to that point automatically.",
+      "Recordings are stored on your iPhone, and transcription happens on your iPhone. Your recordings leave your iPhone only when you share them, or through Premium's iCloud sync, which uses your own iCloud account. Some things are just for you.",
+    privLink: "Read the privacy policy",
 
     dlKicker: "Download",
-    dlTitle: "HiSS — Life Recorder for iOS.",
+    dlTitle: "HiSS: A voice recorder to keep close.",
     dlBody:
-      "iOS 16 and later. Optimized for Apple Neural Engine. The core is free; premium unlocks extra themes and iCloud sync.",
+      "The core is free. Premium is an optional in-app purchase.",
     dlDownloadLabel: "Download",
-    dlRequiresLabel: "Requires",
-    dlFree: "Free · Premium $4.99 one-time",
+    dlFreeLabel: "Price",
+    dlFree: "Free · Premium is optional",
 
-    footerTagline: "Voice memos with context, on-device.",
+    footerTagline: "A voice recorder to keep close.",
   },
 };
