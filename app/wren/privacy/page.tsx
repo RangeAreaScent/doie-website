@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://wren.doie.cc/privacy" },
 };
 
-const EFFECTIVE = "November 12, 2026";
+const EFFECTIVE = "December 4, 2026";
 const CONTACT = company.supportEmail;
 
 export default function Page() {
@@ -37,7 +37,8 @@ export default function Page() {
           heading: "iCloud sync (optional)",
           paragraphs: [
             "iCloud sync is optional. It is off by default and turns on only if you switch it on yourself in Settings.",
-            "When it is on, your learning profile (name, language pair, and learning settings), vocabulary cards, expression notes, and collections are synced between your Mac and iPhone through your own iCloud private database (Apple CloudKit). Conversation history is not synced.",
+            "iCloud sync is part of the optional Wren Plus purchase. Without it, all your data stays on your device. Purchases are handled by Apple; DOIE does not receive payment information.",
+            "When it is on, your learning profile (name, language pair, and learning settings), vocabulary cards, expression notes, and collections are synced between your Mac, iPad and iPhone through your own iCloud private database (Apple CloudKit). Conversation history is not synced.",
             "DOIE cannot receive or view this data, and there is no DOIE server involved. The data stays in your own iCloud account, under Apple's iCloud terms and protections.",
             "If you turn sync off, new syncing stops. Data already in iCloud stays there until you delete it in your iCloud settings. If you delete a profile while sync is on, it is deleted on all of your connected devices.",
           ],
@@ -82,7 +83,7 @@ export default function Page() {
           heading: "Voice",
           paragraphs: [
             "By default, speech is converted to text on your device using Apple's on-device speech recognition. If you choose the older Apple recognition engine in Settings, Apple may process your audio on its servers unless you turn on on-device-only; Apple's privacy policy applies. On Mac, an optional on-device Whisper model is also available.",
-            "Audio is never sent to the AI provider you choose — only the transcribed text. Voice playback uses Apple system voices; on Mac, an optional on-device voice model is also available.",
+            "Audio is never sent to the AI provider you choose — only the transcribed text. Voice playback uses Apple system voices only.",
             "The Microphone and Speech Recognition permissions are used only for speaking practice.",
           ],
           links: [

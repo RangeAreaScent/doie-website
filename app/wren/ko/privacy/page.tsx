@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   },
 };
 
-const EFFECTIVE = "2026년 11월 12일";
+const EFFECTIVE = "2026년 12월 4일";
 const CONTACT = company.supportEmail;
 
 // Korean translation of app/wren/privacy/page.tsx. Keep the two in step.
@@ -41,7 +41,8 @@ export default function Page() {
           heading: "iCloud 동기화(선택)",
           paragraphs: [
             "iCloud 동기화는 선택 기능입니다. 기본값은 꺼짐이며, 사용자가 설정에서 직접 켜야만 작동합니다.",
-            "켜면 학습 프로파일(이름, 언어쌍, 학습 설정), 단어 카드, 표현 노트, 컬렉션이 사용자 본인의 iCloud 개인 데이터베이스(Apple CloudKit private database)를 통해 사용자의 Mac과 iPhone 사이에서 동기화됩니다. 대화 기록은 동기화되지 않습니다.",
+            "iCloud 동기화는 선택 구매인 Wren Plus에 포함됩니다. 구매하지 않으면 모든 데이터는 사용자의 기기에만 남습니다. 결제는 Apple이 처리하며, DOIE는 결제 정보를 받지 않습니다.",
+            "켜면 학습 프로파일(이름, 언어쌍, 학습 설정), 단어 카드, 표현 노트, 컬렉션이 사용자 본인의 iCloud 개인 데이터베이스(Apple CloudKit private database)를 통해 사용자의 Mac, iPad, iPhone 사이에서 동기화됩니다. 대화 기록은 동기화되지 않습니다.",
             "DOIE는 이 데이터를 받거나 열람할 수 없으며, 별도의 DOIE 서버도 없습니다. 데이터는 사용자 본인의 iCloud 계정에 있으며 Apple의 iCloud 약관과 보호 아래 있습니다.",
             "동기화를 끄면 새 동기화가 멈춥니다. 이미 iCloud에 있는 데이터는 사용자가 iCloud 설정에서 삭제할 때까지 남아 있습니다. 동기화가 켜진 상태에서 프로파일을 삭제하면 연결된 모든 기기에서 삭제됩니다.",
           ],
@@ -86,7 +87,7 @@ export default function Page() {
           heading: "음성",
           paragraphs: [
             "기본값으로 음성은 Apple의 온디바이스 음성 인식을 사용해 기기에서 텍스트로 변환됩니다. 설정에서 이전 방식의 Apple 인식 엔진을 고르면, 온디바이스 전용을 켜지 않은 경우 Apple이 서버에서 오디오를 처리할 수 있으며 이때는 Apple의 개인정보 처리방침이 적용됩니다. Mac에서는 선택 사항으로 온디바이스 Whisper 모델도 쓸 수 있습니다.",
-            "오디오는 사용자가 고른 AI 제공업체로 전송되지 않으며, 텍스트로 변환된 내용만 전송됩니다. 음성 재생은 Apple 시스템 음성을 사용하고, Mac에서는 선택 사항으로 온디바이스 음성 모델도 쓸 수 있습니다.",
+            "오디오는 사용자가 고른 AI 제공업체로 전송되지 않으며, 텍스트로 변환된 내용만 전송됩니다. 음성 재생은 Apple 시스템 음성만 사용합니다.",
             "마이크와 음성 인식 권한은 말하기 연습에만 사용됩니다.",
           ],
           links: [
