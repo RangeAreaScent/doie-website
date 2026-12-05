@@ -45,19 +45,26 @@ export function Hero({ app }: { app: AppContent }) {
           {!hero.heroShot ? (
             <HeroPlaceholder name={app.name} monogram={app.brand.monogram} />
           ) : hero.desktopShot ? (
-            <div className="relative w-full max-w-[560px]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={hero.desktopShot}
-                alt={`${app.name} on Mac`}
-                className="w-full drop-shadow-[0_16px_50px_rgba(0,0,0,0.16)]"
-              />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={hero.heroShot}
-                alt={hero.heroShotAlt}
-                className="absolute -bottom-6 -right-2 w-[30%] max-w-[150px] drop-shadow-[0_16px_36px_rgba(0,0,0,0.22)]"
-              />
+            <div className="w-full max-w-[560px]">
+              <div className="relative">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={hero.desktopShot}
+                  alt={`${app.name} on Mac`}
+                  className="w-full drop-shadow-[0_16px_50px_rgba(0,0,0,0.16)]"
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={hero.heroShot}
+                  alt={hero.heroShotAlt}
+                  className="absolute -bottom-6 -right-2 w-[30%] max-w-[150px] drop-shadow-[0_16px_36px_rgba(0,0,0,0.22)]"
+                />
+              </div>
+              {hero.shotNote && (
+                <p className="code-mono mt-10 text-[12px] text-[var(--color-ink-soft)]">
+                  {hero.shotNote}
+                </p>
+              )}
             </div>
           ) : (
             /* eslint-disable-next-line @next/next/no-img-element */

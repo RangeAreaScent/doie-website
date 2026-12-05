@@ -17,6 +17,7 @@ export interface LegalDoc {
 
 export function appPrivacy(app: AppContent): LegalDoc {
   if (app.slug === "hangar-snap") return hangarSnapPrivacy();
+  if (app.slug === "icd-snap") return icdSnapPrivacy(app);
   return {
     title: "Privacy Policy",
     updated: LAST_UPDATED,
@@ -40,6 +41,59 @@ export function appPrivacy(app: AppContent): LegalDoc {
         paragraphs: [
           "We do not share data with third parties because we do not collect any. The app is distributed through app stores — the Apple App Store, and on desktop the Mac App Store and Microsoft Store — whose own privacy terms govern the download and any purchase.",
           "If you make an optional in-app purchase or activate a desktop license, that transaction is handled by the app store or payment processor, not by us; we receive no personal data from it beyond what the store provides for order fulfillment.",
+        ],
+      },
+      ...(app.attribution && app.attribution.length > 0
+        ? [
+            {
+              heading: "Data source & attribution",
+              paragraphs: app.attribution,
+            },
+          ]
+        : []),
+      {
+        heading: "Contact",
+        paragraphs: [
+          `Questions about this policy? Email ${company.supportEmail}.`,
+        ],
+      },
+    ],
+  };
+}
+
+// ICD Snap override: the shared template says "no network requests" and lists
+// the Microsoft Store, neither of which is true for ICD Snap (StoreKit for the
+// optional purchase, a Gumroad license-key check on Windows, direct download).
+function icdSnapPrivacy(app: AppContent): LegalDoc {
+  return {
+    title: "Privacy Policy",
+    updated: "December 4, 2026",
+    intro: `ICD Snap is built by ${company.legalName} (${company.state}). This policy explains what data ICD Snap handles. In short: no ads, no tracking, no analytics, and no account.`,
+    sections: [
+      {
+        heading: "Data we collect",
+        paragraphs: [
+          "ICD Snap does not collect, transmit, or store any personal data on our servers. There are no user accounts, no sign-in, and no analytics or advertising SDKs. Search works fully offline.",
+        ],
+      },
+      {
+        heading: "Data stored on your device",
+        paragraphs: [
+          "Your favorites, collections, notes and preferences are stored locally on your device and are never sent to us or to any third party. Removing the app removes this data.",
+        ],
+      },
+      {
+        heading: "Network use and purchases",
+        paragraphs: [
+          "The only network use is for the optional Premium unlock. On iPhone, iPad and Mac, purchases are handled by Apple and we receive no personal data.",
+          "On Windows, the optional Premium unlock is sold through Gumroad. Gumroad handles your payment and shares your order details, such as your email address, with us under its own privacy policy. When you enter or re-check a license key, the app sends the key and our product id to Gumroad's license service so it can confirm the key is valid. Gumroad can see your IP address, like any website you connect to. The app sends nothing else, and nothing is sent to us.",
+          "Your favorites, collections, notes and exports never leave your device.",
+        ],
+      },
+      {
+        heading: "Exported files",
+        paragraphs: [
+          "PDF and CSV exports are saved or shared where you choose. ICD Snap does not upload them anywhere.",
         ],
       },
       ...(app.attribution && app.attribution.length > 0

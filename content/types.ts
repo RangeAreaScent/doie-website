@@ -79,6 +79,8 @@ export interface AppContent {
     heroShotAlt?: string;
     /** Optional Mac-window shot. Present → hero shows an iPhone + Mac composite. */
     desktopShot?: string;
+    /** Optional small note under the hero image, e.g. which theme the shot shows. */
+    shotNote?: string;
     ctaNote: string; // fine print under the CTA, e.g. "Free · No ads · iPhone (iOS 18+)"
     downloadNote?: string; // optional install hint under the CTA row
   };
@@ -89,7 +91,23 @@ export interface AppContent {
     eyebrow: string;
     heading: string;
     intro: string;
-    items: { title: string; body: string }[]; // 4–6 (rendered with a mono index)
+    /**
+     * 4–6 items, rendered with a mono index. When any item has `shots`, the
+     * section renders as alternating text + screen rows instead of a card grid.
+     */
+    items: {
+      title: string;
+      body: string;
+      shots?: { src: string; alt: string; width: number; height: number }[];
+      /** Small caption under the shots, e.g. "Optional Premium theme". */
+      note?: string;
+    }[];
+    /** Optional closing card under the items, e.g. a data-source note with a link. */
+    source?: {
+      title: string;
+      body: string;
+      link?: { label: string; href: string };
+    };
   };
   /**
    * Optional screenshot strip. Show only screens the hero doesn't already
@@ -131,7 +149,7 @@ export interface AppContent {
     heading: string;
     intro: string;
     /** Mac-window shots shown side-by-side. Optional — omit until real captures exist. */
-    shots?: { src: string; alt: string; caption: string }[];
+    shots?: { src: string; alt: string; caption: string; /** Shown under the image when set. */ note?: string }[];
     points: { title: string; body: string }[]; // 2–4
   };
   /**
@@ -175,5 +193,11 @@ export interface AppContent {
     title: string; // <title> / OG title
     description: string; // meta / OG description
     keywords: string[];
+    /** Adds <meta name="apple-itunes-app"> (Safari smart banner). */
+    appleItunesAppId?: string;
+    /** Open Graph image path under /public (1200x630). */
+    ogImage?: string;
+    /** Emit FAQPage JSON-LD from `faq`. */
+    faqSchema?: boolean;
   };
 }

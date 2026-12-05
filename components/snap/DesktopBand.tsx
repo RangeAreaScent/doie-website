@@ -23,20 +23,34 @@ export function DesktopBand({
         </div>
 
         {desktop.shots && desktop.shots.length > 0 && (
-          <div className="mt-12 grid gap-8 sm:grid-cols-2">
+          <div
+            className={`mt-12 grid gap-8 ${
+              desktop.shots.length > 1 ? "sm:grid-cols-2" : "mx-auto max-w-4xl"
+            }`}
+          >
             {desktop.shots.map((s) => (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img
-                key={s.src}
-                src={s.src}
-                alt={s.alt}
-                className="w-full rounded-lg drop-shadow-[0_14px_44px_rgba(0,0,0,0.13)]"
-              />
+              <figure key={s.src}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={s.src}
+                  alt={s.alt}
+                  className="w-full rounded-lg drop-shadow-[0_14px_44px_rgba(0,0,0,0.13)]"
+                />
+                {s.note && (
+                  <figcaption className="code-mono mt-4 text-center text-[12px] text-[var(--color-ink-soft)]">
+                    {s.note}
+                  </figcaption>
+                )}
+              </figure>
             ))}
           </div>
         )}
 
-        <div className="mt-14 grid border-t border-l border-[var(--color-line)] sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          className={`mt-14 grid border-t border-l border-[var(--color-line)] sm:grid-cols-2 ${
+            desktop.points.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"
+          }`}
+        >
           {desktop.points.map((p, i) => (
             <div
               key={p.title}

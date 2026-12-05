@@ -5,7 +5,8 @@ import type { AppContent } from "../types";
 // measured tone calibrated on NIOSH. Numbers are the brief's verified figures:
 // 98,403 ICD-10-CM codes, 74,879 billable, FY 2027 edition. Per the series
 // rule, the brief's "backup" argument is replaced with a data-provenance card.
-// iOS screenshots are real; no Mac captures yet → copy-only desktop band.
+// Screens are the real app: Mac window captures and framed iPhone images in
+// public/snap/icd-snap/creative/ (from the ICD Snap session's marketing assets).
 
 export const icdSnap: AppContent = {
   slug: "icd-snap",
@@ -19,14 +20,16 @@ export const icdSnap: AppContent = {
   pricing: "Free · No ads · No account",
 
   hero: {
-    badge: "ICD-10-CM 2027 edition",
-    headline: { lead: "The ICD-10-CM codebook,", accent: "in one app." },
+    badge: "FY 2027 ICD-10-CM",
+    headline: { lead: "Every ICD-10-CM code,", accent: "offline." },
     subheadline:
-      "All 98,403 codes from the 2027 edition on your phone. Search a diagnosis or a partial code, copy it in a tap, and keep the few dozen you use close at hand. No ads, no account.",
-    heroShot: "/snap/icd-snap/screenshots/search.png",
+      "Search 98,403 FY 2027 codes by name, abbreviation or code, copy one with a swipe, and keep the ones you use. Free, no ads, no account.",
+    heroShot: "/snap/icd-snap/creative/hero-phone.webp",
     heroShotAlt:
-      "ICD Snap search screen showing live ICD-10 results as you type",
-    ctaNote: "Free · No ads · No account · iPhone, Mac & Windows",
+      "ICD Snap on iPhone: search results for type 2 diabetes with a swipe-to-copy action on the first result",
+    desktopShot: "/snap/icd-snap/creative/hero-mac.webp",
+    shotNote: "Mac window shown in an optional Premium theme.",
+    ctaNote: "Free · No ads · No account · iPhone, iPad, Mac & Windows",
     downloadNote:
       "Windows: if SmartScreen shows a warning, choose More info, then Run anyway.",
   },
@@ -34,78 +37,110 @@ export const icdSnap: AppContent = {
   trustBar: [
     "98,403 codes",
     "74,879 billable",
-    "FY 2027 edition",
+    "FY 2027, effective Oct 1, 2026",
     "Works offline",
-    "No ads, no account",
+    "No ads, no account, no subscription",
   ],
 
   features: {
     eyebrow: "Why an app",
-    heading: "A simpler way to look them up — and keep them.",
+    heading: "A simpler way to look them up, and keep them.",
     intro:
-      "Every ICD-10-CM code is already free to look up online. The app just makes it easier: search on your phone, copy the code or its description in a tap, keep the few dozen you use, and export or print when you need to.",
+      "Every ICD-10-CM code is already free to look up online. The app just makes it easier: search on your device, copy the code or its description in a tap, keep the few dozen you use, and export when you need to.",
     items: [
       {
-        title: "Search, then copy in a tap",
-        body: "Type a diagnosis or a partial code and the matches come up as you type. Copy the code on its own, or the code with its description, straight to the clipboard for the EHR, the superbill, or the chart note.",
+        title: "Type T2DM. Get the code.",
+        body: "Search by name, abbreviation or code, with or without the dot. Matches are highlighted as you type, and a swipe copies the code.",
+        shots: [
+          {
+            src: "/snap/icd-snap/creative/t2dm.webp",
+            alt: "ICD Snap on Mac: a T2DM search lists E11.65, Type 2 diabetes mellitus with hyperglycemia, with the code detail beside it",
+            width: 1400,
+            height: 875,
+          },
+        ],
+        note: "Peach Pink theme (optional Premium)",
       },
       {
-        title: "Keep the codes you use",
-        body: "You code the same few dozen diagnoses over and over, not all 98,403. Star them onto Favorites, and group them into collections that match how you work — Diabetes Follow-up, Annual Physical, Pre-Op, Well-Child — so a visit type's codes are already together before the patient sits down.",
+        title: "Saved codes stay current.",
+        body: "Every October the code set changes. If a code you saved was retired, ICD Snap marks it \"Not in FY 2027\" so you don't copy it by mistake. Changed descriptions and billable flags update on their own.",
+        shots: [
+          {
+            src: "/snap/icd-snap/creative/saved.webp",
+            alt: "ICD Snap on Mac in a dark theme: a Back Pain collection with M54.50 selected",
+            width: 1400,
+            height: 875,
+          },
+        ],
+        note: "Blueberry theme (optional Premium)",
       },
       {
-        title: "Export or print your sets",
-        body: "Turn a collection into a clean, print-ready list — the standard codes for a new hire, a sheet beside the workstation, or a visit-type set for the coder down the hall. With a keyboard and a printer, the desktop makes this easiest.",
+        title: "Notes that stay with the code.",
+        body: "Add private notes, star the codes you use, group them into your own lists, and export a list as PDF or CSV.",
+        shots: [
+          {
+            src: "/snap/icd-snap/creative/notes.webp",
+            alt: "ICD Snap on Mac: a favorites list with a private note on J45.909, unspecified asthma",
+            width: 1400,
+            height: 875,
+          },
+        ],
       },
       {
-        title: "Free, and free that stays clean",
-        body: "ICD Snap is free, with no ads and no account. It makes no network requests, so there's nothing to monetize and nothing to leak — it costs you nothing, and it costs your patients' data nothing either.",
-      },
-      {
-        title: "Works offline",
-        body: "The full FY 2027 set lives on the device, so search, favorites, and collections keep working without a signal — handy in a basement billing office, a rural clinic, or a locked-down exam room.",
-      },
-      {
-        title: "Straight from the source",
-        body: "Every code comes from the CMS/CDC ICD-10-CM release — U.S. public-domain data, used as published. 98,403 codes, 74,879 of them billable, from the FY 2027 edition; nothing is invented, and nothing is left out.",
+        title: "Free, private, and yours.",
+        body: "No ads, no account, no subscription. Everything is stored on your device, and search works without a connection. An optional one-time Premium purchase adds color themes (and app icons on iPhone and iPad).",
+        shots: [
+          {
+            src: "/snap/icd-snap/creative/theme-peach.webp",
+            alt: "ICD Snap on iPhone in the Peach Pink theme, showing recent codes",
+            width: 520,
+            height: 1010,
+          },
+          {
+            src: "/snap/icd-snap/creative/theme-sky.webp",
+            alt: "ICD Snap on iPhone in the Sky Blue theme, showing a Diabetes Follow-up list",
+            width: 520,
+            height: 1010,
+          },
+        ],
+        note: "Optional Premium Themes",
       },
     ],
-  },
-
-  showcase: {
-    eyebrow: "See it in action",
-    heading: "The screens you'll use most.",
-    shots: [
-      {
-        src: "/snap/icd-snap/screenshots/detail.png",
-        caption: "Detail",
-        desc: "The full classification at a glance — chapter, block, and category — with one-tap copy.",
+    source: {
+      title: "Straight from the source",
+      body: "Every code comes from the CDC/NCHS ICD-10-CM release for FY 2027, effective October 1, 2026. It is U.S. public-domain data, used as published: 98,403 codes, 74,879 of them billable.",
+      link: {
+        label: "ICD-10-CM at the CDC",
+        href: "https://www.cdc.gov/nchs/icd/icd-10-cm/index.html",
       },
-      {
-        src: "/snap/icd-snap/screenshots/favorites.png",
-        caption: "Favorites",
-        desc: "Star the codes you reach for daily so they sit one tap away, sorted however you like.",
-      },
-    ],
+    },
   },
 
   desktop: {
-    eyebrow: "On the desktop",
-    heading: "More room on Mac and Windows.",
+    eyebrow: "On every platform",
+    heading: "Built for the keyboard.",
     intro:
-      "The desktop app works from the same ICD-10-CM data, and adds what a larger screen, a keyboard, and a printer allow: browsing the full code set at a glance, building collections quickly, and exporting clean reference sheets for the team.",
+      "Search, copy and add notes without leaving the keyboard. On Mac, \u2318K opens commands, \u2318F focuses search and \u2318C copies the code.",
+    shots: [
+      {
+        src: "/snap/icd-snap/creative/keyboard.webp",
+        alt: "ICD Snap on Mac in a dark theme with the command palette open over a favorites list",
+        caption: "Command palette",
+        note: "Deep Charcoal theme (optional Premium)",
+      },
+    ],
     points: [
       {
-        title: "Browse the whole set on a big screen",
-        body: "See the full tabular list rather than one result at a time — scan a chapter, scroll a category, and build a set fast without typing each code exactly.",
+        title: "iPhone and iPad",
+        body: "From the App Store, for iOS 18 or later. Search, copy with a swipe, and keep your lists.",
       },
       {
-        title: "Assemble collections quickly",
-        body: "Put together visit-type sets with a keyboard and a full screen; the collections you build on the Mac are the same ones waiting on the phone.",
+        title: "Mac",
+        body: "Through the Mac App Store, coming soon. For macOS 13 or later, on Apple silicon and Intel.",
       },
       {
-        title: "Export and print for the team",
-        body: "Turn a collection into a clean PDF or a printed sheet — hand a new hire your clinic's standard codes, or leave a reference beside the workstation.",
+        title: "Windows",
+        body: "A direct download. The installer is not code-signed yet, so SmartScreen may ask you to confirm.",
       },
     ],
   },
@@ -133,13 +168,13 @@ export const icdSnap: AppContent = {
   },
 
   dataStats: {
-    heading: { lead: "The whole codebook,", accent: "on your phone." },
+    heading: { lead: "The whole codebook,", accent: "on your iPhone, iPad, Mac or Windows PC." },
     body: "ICD Snap includes the complete 2027 ICD-10-CM dataset, searchable on the device. No subscription, no downloads.",
     stats: [
       { num: "98,403", label: "ICD-10-CM codes" },
       { num: "74,879", label: "Billable codes" },
       { num: "2027", label: "FY edition" },
-      { num: "0", label: "Network requests" },
+      { num: "0", label: "Ads or trackers" },
     ],
   },
 
@@ -147,7 +182,7 @@ export const icdSnap: AppContent = {
     {
       question: "Is ICD Snap really free?",
       answer:
-        "Yes. The full app is free, with no ads and no account. Search, favorites, collections, notes, and export are free on every platform, with no limits. An optional one-time Premium purchase unlocks extra themes and app icons on iPhone, and extra themes on the desktop apps.",
+        "Yes. The full app is free, with no ads and no account. Search, favorites, collections, notes, and export are free on every platform, with no limits. An optional one-time Premium purchase unlocks extra themes and app icons on iPhone and iPad, and extra themes on the desktop apps.",
     },
     {
       question: "Does it work without internet?",
@@ -157,17 +192,17 @@ export const icdSnap: AppContent = {
     {
       question: "What data do you collect?",
       answer:
-        "None. ICD Snap makes zero network requests. Your favorites and collections stay on your device.",
+        "None. No ads, no tracking, no analytics. Your favorites, collections and notes stay on your device. The only network use is Apple's purchase service for the optional Premium unlock (and, on Windows, checking a Premium license key if you enter one).",
     },
     {
       question: "When do the codes update?",
       answer:
-        "A free update lands each October when CMS releases the new fiscal-year codes — no re-purchase, and no re-download of the whole app to get them.",
+        "ICD Snap is updated for each new fiscal year's code set, released each October. Saved codes that were retired are flagged.",
     },
     {
       question: "Is it on Mac and Windows too?",
       answer:
-        "Yes. iPhone for lookups on the move; Mac and Windows for browsing the full set on a big screen and printing your collections. Same data, different strengths per platform.",
+        "iPhone and iPad from the App Store. Mac comes through the Mac App Store (coming soon). Windows is a direct download. Same data on every platform.",
     },
     {
       question: "Is this a substitute for clinical judgment?",
@@ -201,17 +236,20 @@ export const icdSnap: AppContent = {
   ],
 
   seo: {
-    title: "ICD Snap — the ICD-10-CM codebook in one app",
+    title: "ICD Snap: Search & Save ICD-10 | Offline ICD-10-CM lookup",
     description:
-      "All 98,403 ICD-10-CM 2027 codes on iPhone, Mac, and Windows. Search and copy codes, keep favorites and collections, and export print-ready reference sets. Free, no ads, no account.",
+      "Search all 98,403 FY 2027 ICD-10-CM codes offline on iPhone, iPad, Mac and Windows. Copy in one swipe, save favorites and lists, export PDF or CSV. Free, no ads, no account.",
     keywords: [
       "ICD-10",
       "ICD-10-CM",
       "medical billing",
       "ICD-10 lookup",
       "ICD-10 2027",
-      "iPhone ICD app",
+      "offline ICD-10",
       "ICD Snap",
     ],
+    appleItunesAppId: "6801937357",
+    ogImage: "/snap/icd-snap/creative/og.jpg",
+    faqSchema: true,
   },
 };

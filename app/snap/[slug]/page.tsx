@@ -34,10 +34,16 @@ export async function generateMetadata({
     description: app.seo.description,
     keywords: app.seo.keywords,
     alternates: { canonical: `https://doie.cc/snap/${app.slug}` },
+    ...(app.seo.appleItunesAppId && {
+      other: { "apple-itunes-app": `app-id=${app.seo.appleItunesAppId}` },
+    }),
     openGraph: {
       title: app.seo.title,
       description: app.seo.description,
       type: "website",
+      ...(app.seo.ogImage && {
+        images: [{ url: app.seo.ogImage, width: 1200, height: 630 }],
+      }),
     },
   };
 }
@@ -64,9 +70,26 @@ export default async function AppPage({
   if (!app) notFound();
 
   const siblings = getSiblings(app);
+  const faqLd = app.seo.faqSchema
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: app.faq.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
+      }
+    : null;
 
   return (
     <main className="min-h-screen" style={brandVars(app.brand)}>
+      {faqLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+        />
+      )}
       <Nav name={app.name} monogram={app.brand.monogram} icon={app.brand.icon} />
       <Hero app={app} />
       <TrustBar items={app.trustBar} />
