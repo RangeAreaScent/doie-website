@@ -92,7 +92,7 @@ export default async function OpenGraphImage() {
               color: INK_SOFT,
             }}
           >
-            Focused apps for the jobs you do every day.
+            Small apps for everyday jobs.
           </div>
         </div>
 

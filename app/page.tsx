@@ -103,17 +103,16 @@ const products: Product[] = [
     store: { label: "App Store", href: "https://apps.apple.com/us/app/hiss-recorder/id6796030377" },
   },
   {
-    name: "PasteLight",
+    name: "Stilla Writer",
     group: "everyday",
-    desc: "Take a screenshot and PasteLight quietly compresses it on your clipboard before you paste it into an AI chat. It lives in your menu bar and stays out of the way.",
+    desc: "A quiet place to write. One faint line helps you begin, only the sentence you are writing stays in view, and soft rain or piano plays if you want it. Your pages stay in your own files.",
     platform: "Mac",
-    status: "On the Mac App Store",
-    live: true,
-    accent: "#8A5F00",
-    icon: "/apps/pastelight.png",
-    href: "https://pastelight.space",
-    linkLabel: "pastelight.space",
-    store: { label: "Mac App Store", href: "https://apps.apple.com/us/app/pastelight/id6812392844" },
+    status: "Coming to the Mac App Store",
+    live: false,
+    accent: "#56705D",
+    icon: "/apps/stilla.png",
+    href: "https://stilla.doie.cc",
+    linkLabel: "stilla.doie.cc",
   },
   {
     name: "HearLoop",
@@ -142,16 +141,17 @@ const products: Product[] = [
     store: { label: "Mac App Store", href: "https://apps.apple.com/us/app/mmdd/id6803640586" },
   },
   {
-    name: "Stilla Writer",
+    name: "PasteLight",
     group: "everyday",
-    desc: "A quiet place to write. One faint line helps you begin, only the sentence you are writing stays in view, and soft rain or piano plays if you want it. Your pages stay in your own files.",
+    desc: "Take a screenshot and PasteLight quietly compresses it on your clipboard before you paste it into an AI chat. It lives in your menu bar and stays out of the way.",
     platform: "Mac",
-    status: "Coming to the Mac App Store",
-    live: false,
-    accent: "#56705D",
-    icon: "/apps/stilla.png",
-    href: "https://stilla.doie.cc",
-    linkLabel: "stilla.doie.cc",
+    status: "On the Mac App Store",
+    live: true,
+    accent: "#8A5F00",
+    icon: "/apps/pastelight.png",
+    href: "https://pastelight.space",
+    linkLabel: "pastelight.space",
+    store: { label: "Mac App Store", href: "https://apps.apple.com/us/app/pastelight/id6812392844" },
   },
   {
     name: "The Signal",
@@ -420,15 +420,14 @@ export default function CompanyHome() {
       </header>
 
       <section className="mx-auto max-w-[1200px] px-6 pt-16 pb-12 sm:px-8 sm:pt-24 sm:pb-[72px]">
-        <Kicker>{company.legalName}</Kicker>
+        <Kicker>{company.legalNameLong}</Kicker>
         <div className="mt-6 flex flex-wrap items-end justify-between gap-x-16 gap-y-8">
           <h1 className="min-w-0 flex-[3_1_560px] text-balance text-[clamp(2.5rem,1.4rem+4.2vw,4.5rem)] font-medium leading-[1.03] tracking-[-0.03em]">
             Everyday tools, made a little easier.
           </h1>
           <p className="min-w-0 max-w-[420px] flex-[2_1_320px] text-pretty text-[17px] leading-[1.55] text-[var(--color-ink-soft)]">
-            Focused apps for the jobs you do every day. We engineer better
-            interfaces, so the work gets more efficient and daily life a little
-            more convenient.
+            Small apps for everyday jobs. Each one has a fresh angle on an
+            ordinary task, so it gets a little easier.
           </p>
         </div>
       </section>
