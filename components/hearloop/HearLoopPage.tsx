@@ -78,6 +78,30 @@ const BLOCKS = [
   },
 ];
 
+const SUPPORTER = [
+  {
+    t: "Apple Watch remote",
+    b: "Play, pause, repeat and move between sentences from your wrist. Turn the Digital Crown to jump. Needs a paired Apple Watch.",
+  },
+  {
+    t: "Six themes",
+    b: "Mech, Iris, Cocoa, Studio, Candy and Retro, in addition to the default look.",
+  },
+  {
+    t: "Eight app icons",
+    b: "Pick the icon you like best on your Home Screen.",
+  },
+];
+
+const THEMES = [
+  { id: "mech", name: "Mech" },
+  { id: "iris", name: "Iris" },
+  { id: "cocoa", name: "Cocoa" },
+  { id: "studio", name: "Studio" },
+  { id: "candy", name: "Candy" },
+  { id: "retro", name: "Retro" },
+];
+
 /* Real HearLoop app icon (from the App Store listing), with a hairline so the
    light edge holds on the white page. */
 function HearLoopMark({ size = 32 }: { size?: number }) {
@@ -107,6 +131,9 @@ export function HearLoopPage({ homeHref = "/" }: { homeHref?: string }) {
           <nav className="flex items-center gap-6 font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--color-ink-soft)]">
             <a href="#features" className="hidden hover:text-[var(--color-ink)] sm:inline">
               Features
+            </a>
+            <a href="#supporter" className="hidden hover:text-[var(--color-ink)] sm:inline">
+              Supporter
             </a>
             <Link href={`${prefix}/support`} className="hover:text-[var(--color-ink)]">
               Support
@@ -236,6 +263,61 @@ export function HearLoopPage({ homeHref = "/" }: { homeHref?: string }) {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="supporter" className="border-b border-[var(--color-line)] px-6 py-20 sm:py-24">
+        <div className="mx-auto max-w-5xl">
+          <Kicker>HearLoop Supporter</Kicker>
+          <h2 className="mt-5 max-w-2xl text-[30px] font-medium leading-[1.1] tracking-[-0.02em] sm:text-[40px]">
+            A small way to support HearLoop.
+          </h2>
+          <p className="mt-4 max-w-2xl text-[16px] leading-[1.6] text-[var(--color-ink-soft)]">
+            HearLoop and its core features stay free: sentence splitting, repeat,
+            shadowing, stars and transcripts. Supporter is an optional purchase
+            for people who would like to back the app, with a few extras as a
+            thank you.
+          </p>
+
+          <div className="mt-10 grid border-t border-l border-[var(--color-line)] sm:grid-cols-3">
+            {SUPPORTER.map((x, i) => (
+              <div key={x.t} className="border-b border-r border-[var(--color-line)] p-8">
+                <div className="code-mono text-[13px] text-[var(--color-accent)]">
+                  {String(i + 1).padStart(2, "0")}
+                </div>
+                <h3 className="mt-4 text-[18px] font-medium tracking-tight">{x.t}</h3>
+                <p className="mt-2 text-[15px] leading-[1.6] text-[var(--color-ink-soft)]">
+                  {x.b}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <ul className="mt-12 grid grid-cols-3 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-6">
+            {THEMES.map((t) => (
+              <li key={t.id}>
+                <Image
+                  src={`/hearloop/supporter/theme-${t.id}.png`}
+                  alt={`HearLoop player in the ${t.name} theme`}
+                  width={600}
+                  height={1215}
+                  sizes="(min-width: 1024px) 150px, 30vw"
+                  className="h-auto w-full rounded-[14px] border border-[var(--color-line)]"
+                />
+                <p className="mt-3 font-mono text-[12px] uppercase tracking-[0.1em] text-[var(--color-ink-soft)]">
+                  {t.name}
+                </p>
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-10 font-mono text-[12px] uppercase leading-[1.7] tracking-[0.1em] text-[var(--color-ink-soft)]">
+            One-time purchase · $2.99 USD · No subscription · Family Sharing
+          </p>
+          <p className="mt-2 max-w-2xl text-[14px] leading-[1.6] text-[var(--color-ink-soft)]">
+            Available in the iPhone app and its Apple Watch app. The Mac app does
+            not include Supporter yet. Not offered in mainland China.
+          </p>
         </div>
       </section>
 

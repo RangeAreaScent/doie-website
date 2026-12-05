@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://hearloop.doie.cc/support" },
 };
 
-const UPDATED = "November 12, 2026";
+const UPDATED = "December 4, 2026";
 
 export default function Page() {
   return (
@@ -51,6 +51,12 @@ export default function Page() {
           heading: "Why don't I see a transcript?",
           paragraphs: [
             "Transcription needs iOS 26 or later (macOS 26 or later on Mac). The first time you use a language, Apple may download its speech model. Everything else works without it.",
+          ],
+        },
+        {
+          heading: "How do I restore my Supporter purchase?",
+          paragraphs: [
+            "Open HearLoop, go to Settings > HearLoop Supporter and tap Restore purchase. Use the same Apple Account you bought with. People in your Family Sharing group get it too.",
           ],
         },
         {

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://hearloop.doie.cc/privacy" },
 };
 
-const LAST_UPDATED = "October 20, 2026";
+const LAST_UPDATED = "December 4, 2026";
 
 export default function Page() {
   return (
@@ -42,6 +42,12 @@ export default function Page() {
               label: "Apple privacy policy",
               href: "https://www.apple.com/legal/privacy/",
             },
+          ],
+        },
+        {
+          heading: "In-app purchase",
+          paragraphs: [
+            "HearLoop Supporter is a one-time purchase handled by Apple. Your payment details never reach DOIE LLC. Apple only tells the app whether the purchase exists, so the extras can be unlocked.",
           ],
         },
         {
