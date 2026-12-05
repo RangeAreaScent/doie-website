@@ -52,7 +52,7 @@ const sansKr = IBM_Plex_Sans_KR({
 export const metadata: Metadata = {
   metadataBase: new URL(company.baseUrl),
   title: {
-    default: "DOIE: everyday tools, made a little easier",
+    default: "DOIE",
     template: "%s",
   },
   description:
