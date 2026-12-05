@@ -215,6 +215,7 @@ export const icdSnap: AppContent = {
     accent: "#C15F52",
     accentDeep: "#A34A3F",
     monogram: "ic",
+    icon: "/apps/icd-snap.png",
   },
 
   downloads: [
