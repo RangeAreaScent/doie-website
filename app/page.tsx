@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { company } from "../content/company";
+import { NAME } from "../content/lootmarker-copy";
 import { Kicker } from "../components/snap/Kicker";
 import { AppCarousel } from "../components/company/AppCarousel";
 import { HeaderNav } from "../components/company/HeaderNav";
@@ -126,6 +127,18 @@ const products: Product[] = [
     href: "https://hearloop.doie.cc",
     linkLabel: "hearloop.doie.cc",
     store: { label: "App Store", href: "https://apps.apple.com/app/id6824921411" },
+  },
+  {
+    name: NAME,
+    group: "everyday",
+    desc: `Photograph anything you notice. ${NAME} cuts it out and makes a trading card that keeps where and when you found it. Print the cards and keep them in a binder.`,
+    platform: "iPhone",
+    status: "Coming to the App Store",
+    live: false,
+    accent: "#0a0a0a",
+    icon: "/apps/lootmarker.png",
+    href: "https://moa63.doie.cc",
+    linkLabel: "moa63.doie.cc",
   },
   {
     name: "mMDd",

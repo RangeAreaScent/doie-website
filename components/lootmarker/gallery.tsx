@@ -6,17 +6,10 @@ import { COPY, type Lang } from "../../content/lootmarker-copy";
 
 // Interactive product-shot gallery: crossfaded stack of screenshots with
 // prev/next + dot indicators. When real screenshots are available, drop them
-// into public/lootmarker/screenshots/ and add entries here. Until then the
+// into public/moa63/screenshots/ and add entries here. Until then the
 // stage renders a hairline placeholder so the layout is faithful.
 
-type Shot = { src: string; w: number; h: number };
-
-const SHOTS: Shot[] = [
-  // Placeholder — replace with real screenshots at public/lootmarker/screenshots/*.png
-  // { src: "/lootmarker/screenshots/detect.png", w: 1170, h: 2532 },
-  // { src: "/lootmarker/screenshots/perspective.png", w: 1170, h: 2532 },
-  // { src: "/lootmarker/screenshots/collection.png", w: 1170, h: 2532 },
-];
+import { SHOTS } from "./shots";
 
 export function LootMarkerGallery({ lang }: { lang: Lang }) {
   const c = COPY[lang];

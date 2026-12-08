@@ -20,13 +20,24 @@ import { NextRequest, NextResponse } from "next/server";
 // - Local dev + Vercel previews (localhost, *.vercel.app) match no rule, so each
 //   product stays reachable at its /<slug> path there.
 
-const SUBDOMAINS = ["hiss", "moderari", "wren", "lootmarker", "hearloop", "stilla"] as const;
+// moa63 was first deployed as lootmarker.doie.cc; that host now redirects.
+const OLD_HOSTS: Record<string, string> = { lootmarker: "moa63" };
+
+const SUBDOMAINS = ["hiss", "moderari", "wren", "moa63", "hearloop", "stilla"] as const;
 
 export function middleware(request: NextRequest) {
   // Host header, lowercased, port stripped (so local `curl -H "Host: wren.doie.cc"` works).
   const hostname = (request.headers.get("host") || "").toLowerCase().split(":")[0];
   const url = request.nextUrl.clone();
   const { pathname } = url;
+
+  // ─── renamed subdomains → 308 to the new host, same path ───────────
+  const oldSub = Object.keys(OLD_HOSTS).find((s) => hostname === `${s}.doie.cc`);
+  if (oldSub) {
+    const target = new URL(pathname, `https://${OLD_HOSTS[oldSub]}.doie.cc`);
+    target.search = url.search;
+    return NextResponse.redirect(target, 308);
+  }
 
   // ─── <slug>.doie.cc → internal /<slug> rewrite ─────────────────────
   const sub = SUBDOMAINS.find((s) => hostname.startsWith(`${s}.`));

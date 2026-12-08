@@ -1,442 +1,283 @@
-// Hand-built feature "objects" for the Loot Marker page — hairline SVGs that
-// diagram what the app does instead of leaning on decorative screenshots.
-// Instrument direction: near-monochrome, mono labels, flat, no shadow/
-// gradient/emoji. Every color reads through the shared CSS vars.
+// Hand-built illustrations for the moa63 page. They are drawings, never
+// presented as app screens. Near-monochrome, hairline, flat; every color reads
+// through the shared CSS vars.
+//
+// Card proportions are the real ones: 2.5 × 3.5 in, 63.5 × 88.9 mm (CardSpec in
+// the app), drawn in a 252 × 352 box. Sheet geometry mirrors the app's
+// PrintLayout: A4 / Letter 3 × 3 with 2 mm gaps, 4×6 photo 2 × 1 landscape
+// with a 6 mm gap.
 
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 
 const LINE = "var(--color-line)";
 const INK = "var(--color-ink)";
 const SOFT = "var(--color-ink-soft)";
 const ACCENT = "var(--color-accent)";
+const PAPER = "var(--color-paper)";
+const PAPER_SOFT = "var(--color-paper-soft)";
 
-function Mono({
-  children,
-  className = "",
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
+const CARD_W = 63.5;
+const CARD_H = 88.9;
+
+const MONO = "var(--font-mono)";
+
+/* ─────────────────────────────────────────────────────────────────────────
+   The example find: a diamond sign. Same drawing on the photograph, on the
+   card front, so the eye follows one object through the story.
+   ──────────────────────────────────────────────────────────────────────── */
+function DiamondSign({ cx, cy, r, cut = false }: { cx: number; cy: number; r: number; cut?: boolean }) {
+  const pts = (k: number) =>
+    `${cx},${cy - r * k} ${cx + r * k},${cy} ${cx},${cy + r * k} ${cx - r * k},${cy}`;
   return (
-    <span
-      className={`code-mono text-[10px] uppercase tracking-[0.12em] ${className}`}
+    <g>
+      {cut && (
+        <polygon points={pts(1.14)} fill="none" stroke={INK} strokeWidth="1.2" strokeDasharray="3 4" strokeLinejoin="round" />
+      )}
+      <polygon points={pts(1)} fill={PAPER_SOFT} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <polygon points={pts(0.82)} fill="none" stroke={SOFT} strokeWidth="1.2" strokeLinejoin="round" />
+      {/* a simple bend arrow, nothing readable */}
+      <path
+        d={`M${cx - r * 0.3} ${cy + r * 0.3} L${cx - r * 0.3} ${cy - r * 0.05} L${cx + r * 0.25} ${cy - r * 0.05}`}
+        fill="none"
+        stroke={INK}
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d={`M${cx + r * 0.12} ${cy - r * 0.22} L${cx + r * 0.3} ${cy - r * 0.05} L${cx + r * 0.12} ${cy + r * 0.12}`}
+        fill="none"
+        stroke={INK}
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </g>
+  );
+}
+
+/* The photograph, as shot: tilted, on a busy background. */
+export function CardPhoto({ label }: { label: string }) {
+  const clip = `lm-photo-${useId().replace(/:/g, "")}`;
+  return (
+    <svg viewBox="0 0 252 352" className="h-full w-full" role="img" aria-label={label}>
+      <rect x="1.5" y="1.5" width="249" height="349" rx="14" fill={PAPER} stroke={LINE} strokeWidth="1.5" />
+      <clipPath id={clip}>
+        <rect x="14" y="14" width="224" height="324" rx="2" />
+      </clipPath>
+      <g clipPath={`url(#${clip})`}>
+        <rect x="14" y="14" width="224" height="324" fill={PAPER_SOFT} />
+        {/* fence */}
+        {Array.from({ length: 9 }).map((_, i) => (
+          <line key={i} x1={14 + i * 28} y1="14" x2={14 + i * 28} y2="338" stroke={LINE} strokeWidth="6" />
+        ))}
+        <line x1="14" y1="230" x2="238" y2="224" stroke={LINE} strokeWidth="5" />
+        <line x1="14" y1="296" x2="238" y2="290" stroke={LINE} strokeWidth="5" />
+        <g transform="rotate(-9 126 150)">
+          <DiamondSign cx={126} cy={150} r={82} />
+        </g>
+      </g>
+      {/* viewfinder ticks */}
+      {[
+        [26, 26, 26, 46], [26, 26, 46, 26],
+        [226, 26, 226, 46], [226, 26, 206, 26],
+        [26, 326, 26, 306], [26, 326, 46, 326],
+        [226, 326, 226, 306], [226, 326, 206, 326],
+      ].map(([x1, y1, x2, y2], i) => (
+        <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={INK} strokeWidth="2" />
+      ))}
+    </svg>
+  );
+}
+
+/* The card front: the cut-out floats on paper, then a title block. */
+export function CardFront({ label }: { label: string }) {
+  return (
+    <svg viewBox="0 0 252 352" className="h-full w-full" role="img" aria-label={label}>
+      <rect x="1.5" y="1.5" width="249" height="349" rx="14" fill={PAPER} stroke={INK} strokeWidth="3" />
+      <DiamondSign cx={126} cy={104} r={72} cut />
+      <line x1="22" y1="214" x2="230" y2="214" stroke={LINE} strokeWidth="1.5" />
+      <text x="22" y="244" fontFamily={MONO} fontSize="14" letterSpacing="1.6" fill={INK}>
+        SIGN · No. 014
+      </text>
+      <text x="22" y="268" fontFamily={MONO} fontSize="12" letterSpacing="1.2" fill={SOFT}>
+        SAVANNAH, GA
+      </text>
+      <text x="22" y="288" fontFamily={MONO} fontSize="12" letterSpacing="1.2" fill={SOFT}>
+        TUE NOV 12 · 8:14 AM
+      </text>
+      <circle cx="224" cy="322" r="5" fill={ACCENT} />
+    </svg>
+  );
+}
+
+/* The card back: map on top (55%), note below (40%), like the app. */
+export function CardBack({ label }: { label: string }) {
+  const clip = `lm-back-${useId().replace(/:/g, "")}`;
+  const w = 252;
+  const h = 352;
+  const mapH = h * 0.55;
+  return (
+    <svg viewBox="0 0 252 352" className="h-full w-full" role="img" aria-label={label}>
+      <rect x="1.5" y="1.5" width="249" height="349" rx="14" fill={PAPER} stroke={INK} strokeWidth="3" />
+      <clipPath id={clip}>
+        <path d={`M1.5 15.5 Q1.5 1.5 15.5 1.5 L${w - 15.5} 1.5 Q${w - 1.5} 1.5 ${w - 1.5} 15.5 L${w - 1.5} ${mapH} L1.5 ${mapH} Z`} />
+      </clipPath>
+      <g clipPath={`url(#${clip})`}>
+        <rect x="0" y="0" width={w} height={mapH} fill={PAPER_SOFT} />
+        <path d={`M-4 ${mapH * 0.72} L${w * 0.46} ${mapH * 0.55} L${w + 4} ${mapH * 0.18}`} stroke={LINE} strokeWidth="11" fill="none" />
+        <path d={`M${w * 0.3} -4 L${w * 0.5} ${mapH * 0.5} L${w * 0.42} ${mapH + 4}`} stroke={LINE} strokeWidth="9" fill="none" />
+        <path d={`M-4 ${mapH * 0.3} L${w + 4} ${mapH * 0.9}`} stroke={LINE} strokeWidth="5" fill="none" />
+        <path d={`M${w * 0.74} -4 L${w * 0.66} ${mapH + 4}`} stroke={LINE} strokeWidth="4" fill="none" />
+      </g>
+      <line x1="1.5" y1={mapH} x2={w - 1.5} y2={mapH} stroke={LINE} strokeWidth="1.5" />
+      <rect x="1.5" y="1.5" width="249" height="349" rx="14" fill="none" stroke={INK} strokeWidth="3" />
+      <circle cx="128" cy={mapH * 0.5} r="26" fill="none" stroke={ACCENT} strokeOpacity="0.35" strokeWidth="1.5" />
+      <circle cx="128" cy={mapH * 0.5} r="9" fill={ACCENT} />
+      <text x="22" y={mapH + 34} fontFamily={MONO} fontSize="12" letterSpacing="1" fill={INK}>
+        Leaning on the fence
+      </text>
+      <text x="22" y={mapH + 56} fontFamily={MONO} fontSize="12" letterSpacing="1" fill={INK}>
+        behind the garage.
+      </text>
+      <text x="22" y={mapH + 78} fontFamily={MONO} fontSize="12" letterSpacing="1" fill={SOFT}>
+        Third one this year.
+      </text>
+    </svg>
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   A grid of small cards at true proportion, for the "years later" strip.
+   One card in each grid is filled: the one you'd remember.
+   ──────────────────────────────────────────────────────────────────────── */
+export function MiniCards({ count, cols, pick }: { count: number; cols: number; pick: number }) {
+  return (
+    <div
+      className="grid gap-[5px]"
+      style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
+      aria-hidden
     >
+      {Array.from({ length: count }).map((_, i) => (
+        <div
+          key={i}
+          className={`aspect-[63.5/88.9] rounded-[2px] border ${
+            i === pick
+              ? "border-[var(--color-paper)] bg-[var(--color-paper)]"
+              : "border-[var(--color-paper)]/25 bg-[var(--color-paper)]/[0.05]"
+          }`}
+          style={i === pick ? undefined : { opacity: 0.55 + ((i * 7) % 5) * 0.11 }}
+        />
+      ))}
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   In your hands: the two print layouts the app produces, drawn in
+   millimetres so the card slots are exactly 63.5 × 88.9.
+   ──────────────────────────────────────────────────────────────────────── */
+function Mono({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <span className={`code-mono text-[10px] uppercase tracking-[0.12em] ${className}`}>
       {children}
     </span>
   );
 }
 
-/* ─────────────────────────────────────────────────────────────────────────
-   Hero — sign inside a viewfinder, with an accent detection outline landing
-   on it. The signature object: "point the phone, the outline lands on the
-   sign, and that's the capture." Diamond-oriented because that's the shape
-   most photo apps get most wrong.
-   ──────────────────────────────────────────────────────────────────────── */
-export function HeroFrame() {
-  return (
-    <div className="mx-auto w-full max-w-[440px]">
-      <svg
-        viewBox="0 0 430 350"
-        className="h-auto w-full"
-        role="img"
-        aria-label="A diamond sign framed inside a viewfinder with an accent detection outline snapping to its edges."
-      >
-        {/* viewfinder */}
-        <rect
-          x="30"
-          y="30"
-          width="370"
-          height="290"
-          fill="none"
-          stroke={LINE}
-        />
-        {/* viewfinder corner ticks */}
-        {[
-          [30, 30, 30, 60],
-          [30, 30, 60, 30],
-          [400, 30, 400, 60],
-          [400, 30, 370, 30],
-          [30, 320, 30, 290],
-          [30, 320, 60, 320],
-          [400, 320, 400, 290],
-          [400, 320, 370, 320],
-        ].map(([x1, y1, x2, y2], i) => (
-          <line
-            key={i}
-            x1={x1}
-            y1={y1}
-            x2={x2}
-            y2={y2}
-            stroke={INK}
-            strokeWidth="1.5"
-          />
-        ))}
-        {/* crosshair */}
-        <line x1="215" y1="145" x2="215" y2="205" stroke={LINE} />
-        <line x1="185" y1="175" x2="245" y2="175" stroke={LINE} />
-
-        {/* diamond sign (fill = paper-soft, hairline edge) */}
-        <polygon
-          points="215,80 320,175 215,270 110,175"
-          fill="var(--color-paper-soft)"
-          stroke={SOFT}
-        />
-        {/* inner border ~4px in — mimics traffic sign */}
-        <polygon
-          points="215,96 305,175 215,254 125,175"
-          fill="none"
-          stroke={SOFT}
-          strokeDasharray="2 3"
-        />
-
-        {/* accent detection outline — slightly offset (mimics the auto snap
-            landing exactly on the diamond) */}
-        <polygon
-          points="215,80 320,175 215,270 110,175"
-          fill="none"
-          stroke={ACCENT}
-          strokeWidth="2"
-        />
-        {/* four corner dots */}
-        {[
-          [215, 80],
-          [320, 175],
-          [215, 270],
-          [110, 175],
-        ].map(([cx, cy], i) => (
-          <circle key={i} cx={cx} cy={cy} r="4.5" fill={ACCENT} />
-        ))}
-
-        {/* mono badge — "auto-detected" */}
-        <g transform="translate(298, 300)">
-          <rect
-            x="0"
-            y="0"
-            width="102"
-            height="20"
-            fill="var(--color-paper)"
-            stroke={ACCENT}
-          />
-          <text
-            x="51"
-            y="14"
-            textAnchor="middle"
-            fontFamily="var(--font-mono)"
-            fontSize="9"
-            letterSpacing="1"
-            fill={ACCENT}
-          >
-            DIAMOND · 92%
-          </text>
-        </g>
-      </svg>
-    </div>
-  );
-}
-
-/* ─────────────────────────────────────────────────────────────────────────
-   Feature 01 — the mask + polygon: pixels around a sign resolve to a shape.
-   Left: a rough silhouette. Right: the cleaned polygon with 4 handles.
-   ──────────────────────────────────────────────────────────────────────── */
-export function DetectionMask() {
-  return (
-    <div className="w-full">
-      <svg
-        viewBox="0 0 480 260"
-        className="h-auto w-full"
-        role="img"
-        aria-label="A blob-shaped foreground mask on the left resolves into a clean four-corner polygon on the right."
-      >
-        {/* left panel — the mask */}
-        <rect x="16" y="16" width="200" height="228" fill="none" stroke={LINE} />
-        <path
-          d="M60 80 Q 55 55, 90 55 L 155 62 Q 195 68, 190 105 L 195 165 Q 200 210, 155 210 L 90 208 Q 55 205, 58 170 Z"
-          fill="var(--color-paper-soft)"
-          stroke={SOFT}
-        />
-        {/* speckles suggesting noisy edges */}
-        {[
-          [72, 68],
-          [180, 74],
-          [58, 128],
-          [199, 140],
-          [66, 195],
-        ].map(([cx, cy], i) => (
-          <circle key={i} cx={cx} cy={cy} r="1.6" fill={SOFT} />
-        ))}
-        <g transform="translate(28, 232)">
-          <text
-            fontFamily="var(--font-mono)"
-            fontSize="9"
-            letterSpacing="1.3"
-            fill={SOFT}
-          >
-            MASK · U²-NET
-          </text>
-        </g>
-
-        {/* arrow */}
-        <g transform="translate(228, 130)">
-          <line x1="0" y1="0" x2="24" y2="0" stroke={INK} />
-          <path d="M24 0 l -6 -4 l 0 8 z" fill={INK} />
-        </g>
-
-        {/* right panel — resolved polygon */}
-        <rect x="264" y="16" width="200" height="228" fill="none" stroke={LINE} />
-        {/* clean rectangle-ish */}
-        <polygon
-          points="292,50 442,64 438,204 296,196"
-          fill="none"
-          stroke={ACCENT}
-          strokeWidth="1.6"
-        />
-        {[
-          [292, 50],
-          [442, 64],
-          [438, 204],
-          [296, 196],
-        ].map(([cx, cy], i) => (
-          <g key={i}>
-            <circle cx={cx} cy={cy} r="4.5" fill={ACCENT} />
-            <circle cx={cx} cy={cy} r="9" fill="none" stroke={ACCENT} strokeOpacity="0.35" />
-          </g>
-        ))}
-        <g transform="translate(276, 232)">
-          <text
-            fontFamily="var(--font-mono)"
-            fontSize="9"
-            letterSpacing="1.3"
-            fill={ACCENT}
-          >
-            POLYGON · 4 CORNERS
-          </text>
-        </g>
-      </svg>
-    </div>
-  );
-}
-
-/* ─────────────────────────────────────────────────────────────────────────
-   Feature 02 — perspective flatten: tilted quad → upright rectangle.
-   Left: a keystoned quad (roof-tilted). Right: the same quad, flat and square.
-   ──────────────────────────────────────────────────────────────────────── */
-export function PerspectiveFlatten() {
-  return (
-    <div className="w-full">
-      <svg
-        viewBox="0 0 480 240"
-        className="h-auto w-full"
-        role="img"
-        aria-label="A keystoned quadrilateral on the left is rectified into an upright rectangle on the right."
-      >
-        {/* left — tilted */}
-        <rect x="16" y="16" width="200" height="208" fill="none" stroke={LINE} />
-        <polygon
-          points="60,70 178,52 190,180 48,168"
-          fill="var(--color-paper-soft)"
-          stroke={SOFT}
-        />
-        {/* inside band */}
-        <line x1="70" y1="100" x2="178" y2="86" stroke={SOFT} />
-        <line x1="70" y1="145" x2="178" y2="131" stroke={SOFT} />
-        <g transform="translate(28, 214)">
-          <text
-            fontFamily="var(--font-mono)"
-            fontSize="9"
-            letterSpacing="1.3"
-            fill={SOFT}
-          >
-            AS SHOT
-          </text>
-        </g>
-
-        {/* arrow */}
-        <g transform="translate(228, 120)">
-          <line x1="0" y1="0" x2="24" y2="0" stroke={INK} />
-          <path d="M24 0 l -6 -4 l 0 8 z" fill={INK} />
-        </g>
-
-        {/* right — flat */}
-        <rect x="264" y="16" width="200" height="208" fill="none" stroke={LINE} />
-        <rect
-          x="292"
-          y="50"
-          width="144"
-          height="152"
-          fill="var(--color-paper-soft)"
-          stroke={ACCENT}
-          strokeWidth="1.6"
-        />
-        <line x1="292" y1="88" x2="436" y2="88" stroke={ACCENT} />
-        <line x1="292" y1="164" x2="436" y2="164" stroke={ACCENT} />
-        <g transform="translate(276, 214)">
-          <text
-            fontFamily="var(--font-mono)"
-            fontSize="9"
-            letterSpacing="1.3"
-            fill={ACCENT}
-          >
-            RECTIFIED
-          </text>
-        </g>
-      </svg>
-    </div>
-  );
-}
-
-/* ─────────────────────────────────────────────────────────────────────────
-   Feature 03 — collection grid: tiles filed into folders. The scrapbook
-   thumbnail — every capture takes its slot.
-   ──────────────────────────────────────────────────────────────────────── */
-export function CollectionGrid() {
-  const tiles: { s: "rect" | "diamond" | "circle" | "triangle" | "pentagon" | "plate"; c?: string }[] = [
-    { s: "rect" },
-    { s: "diamond", c: "y" },
-    { s: "circle" },
-    { s: "triangle" },
-    { s: "rect" },
-    { s: "diamond" },
-    { s: "plate" },
-    { s: "circle", c: "y" },
-    { s: "pentagon" },
+function Slot({ x, y, i }: { x: number; y: number; i: number }) {
+  const r = 12;
+  const cx = x + CARD_W / 2;
+  const cy = y + 26;
+  const shapes = [
+    <polygon key="d" points={`${cx},${cy - r} ${cx + r},${cy} ${cx},${cy + r} ${cx - r},${cy}`} />,
+    <rect key="p" x={cx - r} y={cy - r * 0.55} width={r * 2} height={r * 1.1} rx="1.2" />,
+    <circle key="c" cx={cx} cy={cy} r={r} />,
   ];
   return (
-    <div className="w-full">
-      <div className="grid grid-cols-3 gap-px border-t border-l border-[var(--color-line)]">
-        {tiles.map((t, i) => (
-          <div
-            key={i}
-            className="relative aspect-square border-b border-r border-[var(--color-line)] bg-[var(--color-paper-soft)]"
-          >
-            <div className="absolute inset-0 flex items-center justify-center">
-              <ShapeGlyph
-                s={t.s}
-                accent={t.c === "y"}
-              />
-            </div>
-            <span className="absolute left-1.5 top-1.5 code-mono text-[9px] uppercase tracking-[0.1em] text-[var(--color-ink-soft)]">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-          </div>
-        ))}
-      </div>
-      <div className="mt-4 flex items-center gap-3 code-mono text-[10px] uppercase tracking-[0.12em] text-[var(--color-ink-soft)]">
-        <span>Trail · 12</span>
-        <span className="text-[var(--color-line)]">/</span>
-        <span>Highway · 34</span>
-        <span className="text-[var(--color-line)]">/</span>
-        <span>Vintage · 7</span>
-      </div>
-    </div>
+    <g>
+      <rect x={x} y={y} width={CARD_W} height={CARD_H} rx="3" fill={PAPER} stroke={SOFT} strokeWidth="0.35" />
+      <g fill={PAPER_SOFT} stroke={SOFT} strokeWidth="0.5" strokeLinejoin="round">
+        {shapes[i % shapes.length]}
+      </g>
+      <line x1={x + 6} y1={y + 56} x2={x + CARD_W - 6} y2={y + 56} stroke={LINE} strokeWidth="0.35" />
+      <line x1={x + 6} y1={y + 64} x2={x + CARD_W - 24} y2={y + 64} stroke={SOFT} strokeWidth="0.35" />
+      <line x1={x + 6} y1={y + 70} x2={x + CARD_W - 34} y2={y + 70} stroke={LINE} strokeWidth="0.35" />
+    </g>
   );
 }
 
-function ShapeGlyph({
-  s,
-  accent = false,
-}: {
-  s: "rect" | "diamond" | "circle" | "triangle" | "pentagon" | "plate";
-  accent?: boolean;
-}) {
-  const stroke = accent ? ACCENT : INK;
-  const w = 46;
-  switch (s) {
-    case "rect":
-      return (
-        <svg width={w} height={w} viewBox="0 0 46 46" aria-hidden>
-          <rect x="6" y="10" width="34" height="26" fill="none" stroke={stroke} strokeWidth="1.4" />
-        </svg>
-      );
-    case "diamond":
-      return (
-        <svg width={w} height={w} viewBox="0 0 46 46" aria-hidden>
-          <polygon points="23,4 42,23 23,42 4,23" fill="none" stroke={stroke} strokeWidth="1.4" />
-        </svg>
-      );
-    case "circle":
-      return (
-        <svg width={w} height={w} viewBox="0 0 46 46" aria-hidden>
-          <circle cx="23" cy="23" r="19" fill="none" stroke={stroke} strokeWidth="1.4" />
-        </svg>
-      );
-    case "triangle":
-      return (
-        <svg width={w} height={w} viewBox="0 0 46 46" aria-hidden>
-          <polygon points="23,4 42,40 4,40" fill="none" stroke={stroke} strokeWidth="1.4" />
-        </svg>
-      );
-    case "pentagon":
-      return (
-        <svg width={w} height={w} viewBox="0 0 46 46" aria-hidden>
-          <polygon points="23,4 42,19 34,42 12,42 4,19" fill="none" stroke={stroke} strokeWidth="1.4" />
-        </svg>
-      );
-    case "plate":
-      return (
-        <svg width={w} height={w} viewBox="0 0 46 46" aria-hidden>
-          <rect x="4" y="16" width="38" height="14" rx="2" fill="none" stroke={stroke} strokeWidth="1.4" />
-        </svg>
-      );
-  }
-}
-
-/* ─────────────────────────────────────────────────────────────────────────
-   Feature 04 — canvas board: freeform arrangement with alignment guides.
-   The archive-as-poster: your season, laid out.
-   ──────────────────────────────────────────────────────────────────────── */
-export function CanvasBoard() {
+export function PrintSheets() {
+  const gap = 2;
+  const blockW = 3 * CARD_W + 2 * gap; // 193
+  const blockH = 3 * CARD_H + 2 * gap; // 268
+  const mx = (210 - blockW) / 2;
+  const my = (297 - blockH) / 2;
+  const pgap = 6;
+  const pw = 152.4;
+  const ph = 101.6;
+  const pbw = 2 * CARD_W + pgap;
+  const pmx = (pw - pbw) / 2;
+  const pmy = (ph - CARD_H) / 2;
+  const tick = 2.5;
+  const off = 1.5;
   return (
-    <div className="w-full">
-      <svg
-        viewBox="0 0 480 260"
-        className="h-auto w-full"
-        role="img"
-        aria-label="A canvas with several sign tiles arranged freely, showing alignment guides where two tiles snap to a shared edge."
-      >
-        <rect x="12" y="12" width="456" height="236" fill="var(--color-paper-soft)" stroke={LINE} />
+    <div className="flex w-full flex-wrap items-end gap-8">
+      <figure className="m-0 w-[min(100%,260px)] shrink-0">
+        <svg
+          viewBox="0 0 210 297"
+          className="h-auto w-full border border-[var(--color-line)]"
+          role="img"
+          aria-label="An A4 sheet with nine cards in a three by three grid and crop marks in the margin."
+        >
+          <rect width="210" height="297" fill={PAPER} />
+          {Array.from({ length: 9 }).map((_, i) => (
+            <Slot
+              key={i}
+              i={i}
+              x={mx + (i % 3) * (CARD_W + gap)}
+              y={my + Math.floor(i / 3) * (CARD_H + gap)}
+            />
+          ))}
+          <g stroke={INK} strokeWidth="0.3">
+            {[0, 1, 2].flatMap((c) => {
+              const l = mx + c * (CARD_W + gap);
+              const r = l + CARD_W;
+              return [l, r].flatMap((xx, k) => [
+                <line key={`t${c}${k}`} x1={xx} y1={my - off - tick} x2={xx} y2={my - off} />,
+                <line key={`b${c}${k}`} x1={xx} y1={my + blockH + off} x2={xx} y2={my + blockH + off + tick} />,
+              ]);
+            })}
+            {[0, 1, 2].flatMap((rw) => {
+              const t = my + rw * (CARD_H + gap);
+              const b = t + CARD_H;
+              return [t, b].flatMap((yy, k) => [
+                <line key={`l${rw}${k}`} x1={mx - off - tick} y1={yy} x2={mx - off} y2={yy} />,
+                <line key={`r${rw}${k}`} x1={mx + blockW + off} y1={yy} x2={mx + blockW + off + tick} y2={yy} />,
+              ]);
+            })}
+          </g>
+        </svg>
+        <figcaption className="mt-3">
+          <Mono className="text-[var(--color-ink-soft)]">A4 · 9 cards · 100%</Mono>
+        </figcaption>
+      </figure>
 
-        {/* alignment guides — the "snap" pattern */}
-        <line x1="130" y1="12" x2="130" y2="248" stroke={ACCENT} strokeDasharray="3 4" />
-        <line x1="12" y1="140" x2="468" y2="140" stroke={ACCENT} strokeDasharray="3 4" />
-
-        {/* tiles */}
-        {/* rect */}
-        <rect x="46" y="38" width="84" height="60" fill="var(--color-paper)" stroke={INK} />
-        <text x="52" y="52" fontFamily="var(--font-mono)" fontSize="8" letterSpacing="1" fill={SOFT}>
-          01 · RECT
-        </text>
-        {/* diamond */}
-        <g transform="translate(220,68) rotate(45)">
-          <rect x="-30" y="-30" width="60" height="60" fill="var(--color-paper)" stroke={INK} />
-        </g>
-        {/* circle */}
-        <circle cx="360" cy="70" r="34" fill="var(--color-paper)" stroke={INK} />
-        {/* plate */}
-        <rect x="70" y="164" width="120" height="46" fill="var(--color-paper)" stroke={INK} />
-        <text x="76" y="180" fontFamily="var(--font-mono)" fontSize="8" letterSpacing="1" fill={SOFT}>
-          06 · PLATE
-        </text>
-        {/* triangle */}
-        <polygon points="290,204 340,204 315,164" fill="var(--color-paper)" stroke={INK} />
-        {/* small rect */}
-        <rect x="380" y="164" width="60" height="46" fill="var(--color-paper)" stroke={INK} />
-
-        {/* snap indicator */}
-        <g transform="translate(126, 96)">
-          <circle cx="4" cy="4" r="4" fill={ACCENT} />
-        </g>
-        <g transform="translate(126, 138)">
-          <circle cx="4" cy="4" r="4" fill={ACCENT} />
-        </g>
-      </svg>
-      <div className="mt-4 flex items-center gap-3 code-mono text-[10px] uppercase tracking-[0.12em] text-[var(--color-ink-soft)]">
-        <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]" />
-          Snap · ±3pt
-        </span>
-        <span className="text-[var(--color-line)]">/</span>
-        <span>Drag · pinch · rotate</span>
-      </div>
+      <figure className="m-0 w-[calc(min(100%,260px)*152.4/210)] shrink-0">
+        <svg
+          viewBox="0 0 152.4 101.6"
+          className="h-auto w-full border border-[var(--color-line)]"
+          role="img"
+          aria-label="A 4 by 6 inch photo print, landscape, with two cards side by side."
+        >
+          <rect width={pw} height={ph} fill={PAPER} />
+          <Slot i={0} x={pmx} y={pmy} />
+          <Slot i={1} x={pmx + CARD_W + pgap} y={pmy} />
+        </svg>
+        <figcaption className="mt-3">
+          <Mono className="text-[var(--color-ink-soft)]">4×6 photo · 2 cards</Mono>
+        </figcaption>
+      </figure>
     </div>
   );
 }

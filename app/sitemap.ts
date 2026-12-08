@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const subdomainPages = [
     ...sub("hearloop", ["", "/privacy", "/support"]),
     ...sub("hiss", ["", "/privacy"]),
-    ...sub("lootmarker", [""]),
+    ...sub("moa63", ["", "/privacy", "/support"]),
     ...sub("moderari", ["", "/ko"]),
     ...sub("wren", ["", "/ko", "/ja", "/es", "/fr", "/it", "/pt", "/privacy", "/ko/privacy", "/support"]),
     ...sub("stilla", ["", "/privacy", "/support"]),
