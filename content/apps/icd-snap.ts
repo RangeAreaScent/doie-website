@@ -136,7 +136,7 @@ export const icdSnap: AppContent = {
       },
       {
         title: "Mac",
-        body: "Through the Mac App Store, coming soon. For macOS 13 or later, on Apple silicon and Intel.",
+        body: "From the Mac App Store, for macOS 13 or later, on Apple silicon and Intel.",
       },
       {
         title: "Windows",
@@ -202,7 +202,7 @@ export const icdSnap: AppContent = {
     {
       question: "Is it on Mac and Windows too?",
       answer:
-        "iPhone and iPad from the App Store. Mac comes through the Mac App Store (coming soon). Windows is a direct download. Same data on every platform.",
+        "iPhone and iPad from the App Store. Mac comes through the Mac App Store. Windows is a direct download. Same data on every platform.",
     },
     {
       question: "Is this a substitute for clinical judgment?",
@@ -219,15 +219,14 @@ export const icdSnap: AppContent = {
   },
 
   downloads: [
-    // Universal Purchase id. The Mac build is in App Store review; once it is
-    // live, give the Mac entry the same url. The direct DMG is retired.
+    // One Universal Purchase id for iPhone, iPad and Mac. The direct DMG is retired.
     { platform: "iOS", channel: "app-store", url: "https://apps.apple.com/us/app/icd-snap-search-save-icd-10/id6801937357" },
-    { platform: "macOS", channel: "mac-app-store" },
+    { platform: "macOS", channel: "mac-app-store", url: "https://apps.apple.com/us/app/icd-snap-search-save-icd-10/id6801937357" },
     // Built from the private source by the public ICD-Snap-releases repo.
     {
       platform: "Windows",
       channel: "direct",
-      url: "https://github.com/RangeAreaScent/ICD-Snap-releases/releases/download/v1.0.3/ICD.Snap_1.0.3_x64-setup.exe",
+      url: "https://github.com/RangeAreaScent/ICD-Snap-releases/releases/download/v1.0.4/ICD.Snap_1.0.4_x64-setup.exe",
     },
   ],
 
