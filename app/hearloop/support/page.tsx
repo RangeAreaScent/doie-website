@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://hearloop.doie.cc/support" },
 };
 
-const UPDATED = "December 4, 2026";
+const UPDATED = "December 5, 2026";
 
 export default function Page() {
   return (
@@ -56,7 +56,7 @@ export default function Page() {
         {
           heading: "How do I restore my Supporter purchase?",
           paragraphs: [
-            "Open HearLoop, go to Settings > HearLoop Supporter and tap Restore purchase. Use the same Apple Account you bought with. People in your Family Sharing group get it too.",
+            "Open HearLoop, go to Settings > HearLoop Supporter and tap Restore purchase. Use the same Apple Account you bought with. People in your Family Sharing group get it too. The same steps work on iPhone and Mac.",
           ],
         },
         {

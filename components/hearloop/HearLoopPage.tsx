@@ -85,11 +85,11 @@ const SUPPORTER = [
   },
   {
     t: "Six themes",
-    b: "Mech, Iris, Cocoa, Studio, Candy and Retro, in addition to the default look.",
+    b: "Mech, Iris, Cocoa, Studio, Candy and Retro, in addition to the default look. On iPhone and Mac.",
   },
   {
     t: "Eight app icons",
-    b: "Pick the icon you like best on your Home Screen.",
+    b: "Pick the icon you like best on your Home Screen. iPhone only.",
   },
 ];
 
@@ -315,8 +315,9 @@ export function HearLoopPage({ homeHref = "/" }: { homeHref?: string }) {
             One-time purchase · $2.99 USD · No subscription · Family Sharing
           </p>
           <p className="mt-2 max-w-2xl text-[14px] leading-[1.6] text-[var(--color-ink-soft)]">
-            Available in the iPhone app and its Apple Watch app. The Mac app does
-            not include Supporter yet. Not offered in mainland China.
+            One purchase unlocks Supporter on iPhone and Mac. The themes work on
+            both. The Apple Watch remote and the app icons are on iPhone only.
+            Not offered in mainland China.
           </p>
         </div>
       </section>
