@@ -63,7 +63,7 @@ const products: Product[] = [
     name: "Tax Law Snap",
     group: "pro",
     tag: "Snap · Reference database for professionals",
-    desc: "The tax law you look up all day, in one app. The US Code, regulations, and IRS forms, plus HMRC manuals for the UK. Search it, copy the citation, and keep the sections you cite often.",
+    desc: "The tax law you look up all day, in one app. The US Code, regulations, and IRS forms, plus HMRC manuals for the UK and ATO rulings for Australia. Search it, copy the citation, and keep the sections you cite often.",
     platform: "iPhone · Mac",
     status: "On the App Store",
     live: true,

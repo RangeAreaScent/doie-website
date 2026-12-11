@@ -187,6 +187,12 @@ export interface AppContent {
    * "Data source & attribution" section on the app's privacy page.
    */
   attribution?: string[];
+  /** Source and licence links listed with the attribution text. */
+  attributionLinks?: { label: string; href: string }[];
+  /** Overrides the shared legal date on this app's privacy and support pages. */
+  legalUpdated?: string;
+  /** Extra sections appended to this app's support page, after "Email us". */
+  supportSections?: import("../components/legal/LegalShell").LegalSection[];
 
   // --- store metadata (App Store Connect marketing/support URLs point here) -
   seo: {

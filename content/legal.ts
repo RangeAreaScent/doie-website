@@ -20,7 +20,7 @@ export function appPrivacy(app: AppContent): LegalDoc {
   if (app.slug === "icd-snap") return icdSnapPrivacy(app);
   return {
     title: "Privacy Policy",
-    updated: LAST_UPDATED,
+    updated: app.legalUpdated ?? LAST_UPDATED,
     intro: `${app.name} is built by ${company.legalName} (${company.state}). This policy explains what data ${app.name} handles. In short: it collects nothing.`,
     sections: [
       {
@@ -48,6 +48,7 @@ export function appPrivacy(app: AppContent): LegalDoc {
             {
               heading: "Data source & attribution",
               paragraphs: app.attribution,
+              links: app.attributionLinks,
             },
           ]
         : []),
@@ -217,7 +218,7 @@ export function appTerms(app: AppContent): LegalDoc {
 export function appSupport(app: AppContent): LegalDoc {
   return {
     title: "Support",
-    updated: LAST_UPDATED,
+    updated: app.legalUpdated ?? LAST_UPDATED,
     intro: `Need help with ${app.name}? We read every message.`,
     sections: [
       {
@@ -226,6 +227,7 @@ export function appSupport(app: AppContent): LegalDoc {
           `Email ${company.supportEmail} and we'll get back to you. To help us respond quickly, include your device model, OS version, and the ${app.name} version (Settings → About in the app).`,
         ],
       },
+      ...(app.supportSections ?? []),
       {
         heading: "Feature requests & data corrections",
         paragraphs: [

@@ -45,6 +45,17 @@ export function Footer({
                 {line}
               </p>
             ))}
+            {app.attributionLinks && (
+              <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+                {app.attributionLinks.map((l) => (
+                  <li key={l.href}>
+                    <a href={l.href} className="underline underline-offset-2 hover:text-[var(--color-ink)]">
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         )}
       </div>
