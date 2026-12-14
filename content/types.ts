@@ -161,6 +161,8 @@ export interface AppContent {
     heading: string;
     body: string;
     free: string; // free tier, e.g. "System · Light · Dark"
+    /** Label above the free tier. Defaults to "Free — always". */
+    freeLabel?: string;
     themes: { name: string; hex: string }[]; // supporter accent swatches
   };
   howItWorks: {

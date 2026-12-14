@@ -61,7 +61,7 @@ export function LegalShell({
               {s.paragraphs.map((p, i) => (
                 <p
                   key={i}
-                  className="mt-3 text-[15px] leading-[1.65] text-[var(--color-ink-soft)]"
+                  className="mt-3 break-words text-[15px] leading-[1.65] text-[var(--color-ink-soft)]"
                 >
                   {p}
                 </p>

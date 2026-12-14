@@ -41,7 +41,7 @@ export function Footer({
         {app.attribution && app.attribution.length > 0 && (
           <div className="w-full border-t border-[var(--color-line)] pt-6 font-sans text-[11px] normal-case leading-[1.6] tracking-normal text-[var(--color-ink-soft)]">
             {app.attribution.map((line, i) => (
-              <p key={i} className={i > 0 ? "mt-2" : undefined}>
+              <p key={i} className={i > 0 ? "mt-2 break-words" : "break-words"}>
                 {line}
               </p>
             ))}

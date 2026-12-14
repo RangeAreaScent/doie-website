@@ -24,7 +24,7 @@ export function SupportBand({
 
         <div className="rounded-xl border border-[var(--color-line)] bg-[var(--color-paper-soft)] p-7">
           <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--color-ink-soft)]">
-            Free — always
+            {support.freeLabel ?? "Free — always"}
           </div>
           <div className="mt-1.5 text-[15px]">{support.free}</div>
 

@@ -39,7 +39,9 @@ export function appPrivacy(app: AppContent): LegalDoc {
       {
         heading: "Third parties",
         paragraphs: [
-          "We do not share data with third parties because we do not collect any. The app is distributed through app stores — the Apple App Store, and on desktop the Mac App Store and Microsoft Store — whose own privacy terms govern the download and any purchase.",
+          app.slug === "tax-law-snap"
+            ? "We do not share data with third parties because we do not collect any. The app is distributed through app stores, the Apple App Store and on desktop the Mac App Store, whose own privacy terms govern the download and any purchase."
+            : "We do not share data with third parties because we do not collect any. The app is distributed through app stores — the Apple App Store, and on desktop the Mac App Store and Microsoft Store — whose own privacy terms govern the download and any purchase.",
           "If you make an optional in-app purchase or activate a desktop license, that transaction is handled by the app store or payment processor, not by us; we receive no personal data from it beyond what the store provides for order fulfillment.",
         ],
       },
