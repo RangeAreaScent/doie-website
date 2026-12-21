@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE}/support` },
 };
 
-const UPDATED = "December 7, 2026";
+const UPDATED = "December 21, 2026";
 
 export default function Page() {
   return (
@@ -44,7 +44,7 @@ export default function Page() {
         {
           heading: "How many cards are free?",
           paragraphs: [
-            "The first 100. Backup, restore, and picture export stay free. Premium is a one-time purchase of $4.99. It removes the limit and adds print sheets, 4×6 photo prints, the Home magazine PDF, and more card styles. There is no subscription.",
+            "The first 100. Backup, restore, and picture export stay free. Premium is a one-time purchase of $4.99. It removes the limit and adds iCloud Sync, print sheets, 4×6 photo prints, the magazine issue PDF, and more card styles. There is no subscription.",
           ],
         },
         {
@@ -57,6 +57,20 @@ export default function Page() {
           heading: "How do I back up and restore my cards?",
           paragraphs: [
             "Settings → Backup → Back Up Everything saves one ZIP of your whole library. To restore, choose Restore from Backup and pick that ZIP. Restoring adds missing cards and never overwrites the ones you already have.",
+          ],
+        },
+        {
+          heading: "How do I turn on iCloud Sync?",
+          paragraphs: [
+            `iCloud Sync is part of Premium and is off until you turn it on. Sign in to iCloud on your iPhone. Then, in ${NAME}, open Settings, turn on iCloud Sync, and tap Back Up and Turn On. ${NAME} first saves a backup ZIP on your device. Close and reopen the app to start syncing.`,
+            "Your cards and collections are then saved automatically to your own private iCloud, using your iCloud storage. Themes and app settings stay on each device.",
+          ],
+        },
+        {
+          heading: "How is iCloud Sync different from a backup?",
+          paragraphs: [
+            "A backup is one ZIP of your library as it was when you made it. iCloud Sync follows your library as it changes, so deletions and mistakes are copied too. Keep making backups, especially before you sign out of iCloud or change Apple Accounts.",
+            "Turning sync off or deleting the app does not automatically delete the copy in iCloud. You can delete it on your iPhone, where you manage iCloud storage.",
           ],
         },
         {

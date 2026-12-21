@@ -165,7 +165,7 @@ const en: LootMarkerCopy = {
     {
       label: "03 · It remembers",
       t: "The back keeps the day.",
-      b: "A map of where you stood, the date, your labels, and a note in your own words. Location is optional, and the app works without it. Maps and place names come from Apple Maps.",
+      b: "A map of where you stood, the date, a category, and a note in your own words. Location is optional, and the app works without it. Maps and place names come from Apple Maps.",
     },
   ],
   stageLabels: [
@@ -177,7 +177,7 @@ const en: LootMarkerCopy = {
   timeKicker: "Years later",
   timeTitle: "Give it a few years.",
   timeBody:
-    "A camera roll keeps rectangles in a long scroll and forgets what you were collecting. Here, cards gather into collections you named. Search keeps working with thousands of cards, a map shows where each one came from, and a daily Home magazine brings older finds back.",
+    "A camera roll keeps rectangles in a long scroll and forgets what you were collecting. Here, cards gather into collections you named. Search keeps working with thousands of cards, a map shows where each one came from, and a daily magazine issue brings older finds back.",
   timeCols: [
     { when: "A month in", label: "9 cards", count: 9 },
     { when: "A year in", label: "36 cards", count: 36 },
@@ -204,8 +204,8 @@ const en: LootMarkerCopy = {
       tier: "Premium",
     },
     {
-      t: "Home magazine PDF",
-      b: "An issue of your Home magazine, as a PDF.",
+      t: "Magazine issue PDF",
+      b: "Today's issue of your magazine, as a PDF.",
       tier: "Premium",
     },
     {
@@ -267,9 +267,10 @@ const en: LootMarkerCopy = {
       blurb: "One time. For when the collection grows, or leaves the phone.",
       items: [
         "No card limit",
+        "iCloud Sync",
         "Print sheets, A4 and Letter",
         "4×6 photo prints",
-        "Home magazine PDF",
+        "Magazine issue PDF",
         "More card styles",
       ],
     },
@@ -291,11 +292,11 @@ const en: LootMarkerCopy = {
     },
     {
       q: "Do I have to allow location?",
-      a: "No. Location only records where you found something. The app works fine without it, and if you allow it, the place is stored only on your phone.",
+      a: "No. Location only records where you found something. The app works fine without it, and if you allow it, the place is saved with the card on your phone. With iCloud Sync on, it is also saved automatically to your own private iCloud.",
     },
     {
       q: "How many cards are free?",
-      a: "The first 100. Backup, restore and picture export stay free. Premium is a one-time purchase of $4.99 that removes the limit and adds print sheets, 4×6 photo prints, the Home magazine PDF and more card styles.",
+      a: "The first 100. Backup, restore and picture export stay free. Premium is a one-time purchase of $4.99 that removes the limit and adds iCloud Sync, print sheets, 4×6 photo prints, the magazine issue PDF and more card styles.",
     },
     {
       q: "Can I get my cards out of the app?",
