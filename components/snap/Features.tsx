@@ -53,7 +53,9 @@ export function Features({ features }: { features: AppContent["features"] }) {
                         className={
                           f.shots && f.shots.length > 1
                             ? "h-auto w-full"
-                            : "h-auto w-full drop-shadow-[0_14px_44px_rgba(0,0,0,0.13)]"
+                            : s.height > s.width
+                              ? "mx-auto h-auto w-full max-w-[260px] drop-shadow-[0_14px_44px_rgba(0,0,0,0.13)]"
+                              : "h-auto w-full drop-shadow-[0_14px_44px_rgba(0,0,0,0.13)]"
                         }
                       />
                     ))}

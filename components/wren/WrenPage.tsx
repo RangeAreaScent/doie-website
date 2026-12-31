@@ -3,25 +3,31 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { company } from "../../content/company";
 import { Kicker } from "../snap/Kicker";
-import { WrenGallery } from "./gallery";
+import { DownloadButtons } from "../snap/DownloadButtons";
+import type { Download } from "../../content/types";
 import { LangSwitch } from "./LangSwitch";
-import { COPY, hrefFor, type Lang } from "../../content/wren-copy";
-import {
-  LoopDiagram,
-  HeroRing,
-  ForgettingCurve,
-  RecastBubble,
-  MemoryInject,
-  VoiceCost,
-  LanguageMatrix,
-  ProtocolGrid,
-} from "./objects";
+import { COPY, LOCALES, hrefFor, type Lang } from "../../content/wren-copy";
 
-// Wren — a bespoke product page (not a /snap/ reference app), rendered by
+// Wren Words: a bespoke product page (not a /snap/ reference app), rendered by
 // /wren (en) and /wren/<lang> for the six translations. All prose comes from
-// COPY[lang] in content/wren-copy.ts; the hand-built diagrams in objects.tsx
-// keep their English labels by design. Monochrome by intent: the accent is
-// ink, so the Instrument motifs read as pure black-on-paper.
+// COPY[lang] in content/wren-copy.ts. Monochrome by intent: the accent is ink.
+
+// One Universal Purchase listing covers iPhone, iPad and Mac.
+const APP_STORE_URL = "https://apps.apple.com/us/app/wren-words-language-notes/id6820105194";
+const DOWNLOADS: Download[] = [
+  { platform: "iOS", channel: "app-store", url: APP_STORE_URL },
+  { platform: "macOS", channel: "mac-app-store", url: APP_STORE_URL },
+];
+
+// Real 1.0 screens in public/wren/screenshots/<en|ko|es>/. To move to a new app
+// version, replace the files in place. Other languages show the English set.
+const shot = (lang: Lang, name: string) =>
+  `/wren/screenshots/${lang === "ko" || lang === "es" ? lang : "en"}/${name}.webp`;
+const FEATURE_SHOTS = ["phone-keep", "phone-review", "phone-sentences", "phone-chat", "phone-today"];
+
+// The app marks every learning language except these two as beta.
+const CHECKED: Lang[] = ["en", "ko"];
+
 const brand = {
   "--color-accent": "#0a0a0a",
   "--color-accent-deep": "#0a0a0a",
@@ -55,7 +61,7 @@ function SectionHeader({
   return (
     <div className="max-w-2xl">
       <Kicker>{kicker}</Kicker>
-      <h2 className="mt-5 text-[30px] font-medium leading-[1.1] tracking-[-0.02em] sm:text-[40px]">
+      <h2 className="mt-5 text-balance text-[30px] font-medium leading-[1.1] tracking-[-0.02em] sm:text-[40px]">
         {title}
       </h2>
       {intro && (
@@ -67,57 +73,25 @@ function SectionHeader({
   );
 }
 
-/* A feature = mono index + copy on one side, a built object on the other. */
-function FeatureRow({
-  index,
-  title,
-  body,
-  object,
-  flip = false,
-}: {
-  index: string;
-  title: string;
-  body: string;
-  object: React.ReactNode;
-  flip?: boolean;
-}) {
-  return (
-    <div className="grid items-center gap-8 border-b border-[var(--color-line)] py-14 sm:grid-cols-2 sm:gap-14">
-      <div className={flip ? "sm:order-2" : ""}>
-        <div className="code-mono text-[13px] text-[var(--color-accent)]">
-          {index}
-        </div>
-        <h3 className="mt-3 text-[22px] font-medium tracking-tight sm:text-[24px]">
-          {title}
-        </h3>
-        <p className="mt-3 max-w-md text-[15px] leading-[1.6] text-[var(--color-ink-soft)]">
-          {body}
-        </p>
-      </div>
-      <div className={flip ? "sm:order-1" : ""}>{object}</div>
-    </div>
-  );
-}
-
 export function WrenPage({ lang }: { lang: Lang }) {
   const c = COPY[lang];
   const home = hrefFor(lang);
   return (
     // Root <html> is lang="en" site-wide; mark this subtree so translated
     // content is announced in the right language (nearest lang wins).
-    <main lang={lang} className="min-h-screen" style={brand}>
+    <main lang={lang} className={`min-h-screen ${lang === "ko" ? "break-keep" : ""}`} style={brand}>
       {/* Nav */}
       <header className="sticky top-0 z-50 border-b border-[var(--color-line)] bg-[var(--color-paper)]/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Link href={home} className="flex items-center gap-2.5">
             <WrenMark />
-            <span className="text-[15px] font-medium tracking-tight">Wren</span>
+            <span className="whitespace-nowrap text-[15px] font-medium tracking-tight">Wren Words</span>
           </Link>
           <div className="flex items-center gap-4 sm:gap-5">
             <LangSwitch lang={lang} />
             <a
               href="#download"
-              className="rounded-md border border-[var(--color-ink)] px-3.5 py-1.5 font-mono text-[12px] uppercase tracking-[0.1em] transition hover:bg-[var(--color-ink)] hover:text-[var(--color-paper)]"
+              className="whitespace-nowrap rounded-md border border-[var(--color-ink)] px-3.5 py-1.5 font-mono text-[12px] uppercase tracking-[0.1em] transition hover:bg-[var(--color-ink)] hover:text-[var(--color-paper)]"
             >
               {c.navDownload}
             </a>
@@ -126,39 +100,39 @@ export function WrenPage({ lang }: { lang: Lang }) {
       </header>
 
       {/* Hero */}
-      <section className="border-b border-[var(--color-line)] px-6 pt-16 pb-16 sm:pt-24 sm:pb-20">
-        <div className="mx-auto max-w-6xl">
-          <div className="grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16">
-            <div>
-              <Kicker>{c.heroKicker}</Kicker>
-              <h1 className="mt-6 text-[40px] font-medium leading-[1.04] tracking-[-0.02em] sm:text-[54px] lg:text-[60px]">
-                {c.heroTitleA}
-                <br />
-                <span className="text-[var(--color-accent)]">
-                  {c.heroTitleB}
-                </span>
-              </h1>
-              <p className="mt-7 max-w-md text-[18px] leading-[1.55] text-[var(--color-ink-soft)] sm:text-[19px]">
-                {c.heroSub}
-              </p>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
-                <a
-                  href="#download"
-                  className="inline-flex items-center gap-2 rounded-md bg-[var(--color-ink)] px-5 py-3 code-mono text-[13px] uppercase tracking-[0.08em] text-[var(--color-paper)] transition hover:brightness-125"
-                >
-                  {c.ctaDownload}
-                </a>
-                <a
-                  href="#how"
-                  className="inline-flex items-center gap-2 rounded-md border border-[var(--color-line)] px-5 py-3 code-mono text-[13px] uppercase tracking-[0.08em] text-[var(--color-ink-soft)] transition hover:border-[var(--color-ink)] hover:text-[var(--color-ink)]"
-                >
-                  {c.ctaHow}
-                </a>
-              </div>
+      <section className="overflow-hidden border-b border-[var(--color-line)] px-6 pt-16 pb-20 sm:pt-24 sm:pb-24">
+        <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-14">
+          <div>
+            <Kicker>{c.heroKicker}</Kicker>
+            <h1 className="mt-6 text-balance text-[38px] font-medium leading-[1.08] tracking-[-0.02em] sm:text-[52px]">
+              {c.heroTitleA}
+              <br />
+              {c.heroTitleB}
+            </h1>
+            <p className="mt-7 max-w-md text-[18px] leading-[1.55] text-[var(--color-ink-soft)]">
+              {c.heroSub}
+            </p>
+            <div className="mt-9">
+              <DownloadButtons downloads={DOWNLOADS} />
             </div>
-            <div className="lg:pl-4">
-              <HeroRing />
-            </div>
+          </div>
+          <div className="relative pb-6">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={shot(lang, "mac-keep")}
+              alt={`Wren Words, Mac: ${c.features[0].t}`}
+              width={1600}
+              height={1000}
+              className="h-auto w-[94%] drop-shadow-[0_10px_34px_rgba(0,0,0,0.16)]"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={shot(lang, "phone-today")}
+              alt={`Wren Words, iPhone: ${c.features[4].t}`}
+              width={620}
+              height={1201}
+              className="absolute -bottom-6 right-0 h-auto w-[30%]"
+            />
           </div>
         </div>
       </section>
@@ -170,184 +144,126 @@ export function WrenPage({ lang }: { lang: Lang }) {
             <span key={s} className="flex items-center gap-3">
               {s}
               {i < arr.length - 1 && (
-                <span className="hidden text-[var(--color-line)] sm:inline">
-                  /
-                </span>
+                <span className="hidden text-[var(--color-line)] sm:inline">/</span>
               )}
             </span>
           ))}
         </div>
       </section>
 
-      {/* Product shots — the real app, early */}
-      <section className="border-b border-[var(--color-line)] px-6 py-20 sm:py-24">
-        <div className="mx-auto max-w-5xl">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-xl">
-              <Kicker>{c.appKicker}</Kicker>
-              <h2 className="mt-5 text-[26px] font-medium leading-[1.12] tracking-[-0.02em] sm:text-[32px]">
-                {c.appTitle}
-              </h2>
-            </div>
-            <p className="max-w-xs text-[14px] leading-[1.55] text-[var(--color-ink-soft)]">
-              {c.appIntro}
-            </p>
-          </div>
-          <WrenGallery lang={lang} />
-        </div>
-      </section>
-
-      {/* The problem */}
-      <section className="border-b border-[var(--color-line)] px-6 py-24 sm:py-28">
+      {/* Features, each with its real screen */}
+      <section className="px-6 pt-24 sm:pt-28">
         <div className="mx-auto max-w-6xl">
-          <SectionHeader kicker={c.gapKicker} title={c.gapTitle} intro={c.gapIntro} />
-          <div className="mt-12 grid border-t border-l border-[var(--color-line)] sm:grid-cols-3">
-            {c.gapCards.map((card, i) => (
+          <SectionHeader kicker={c.featKicker} title={c.featTitle} />
+          <div className="mt-12 border-t border-[var(--color-line)]">
+            {c.features.map((f, i) => (
               <div
-                key={card.t}
-                className="border-b border-r border-[var(--color-line)] p-8"
+                key={f.t}
+                className="grid items-center gap-8 border-b border-[var(--color-line)] py-14 last:border-b-0 sm:grid-cols-2 sm:gap-14"
               >
-                <div className="code-mono text-[13px] text-[var(--color-accent)]">
-                  {String(i + 1).padStart(2, "0")}
+                <div className={i % 2 ? "sm:order-2" : ""}>
+                  <div className="code-mono text-[13px]">{String(i + 1).padStart(2, "0")}</div>
+                  <h3 className="mt-3 text-[24px] font-medium leading-[1.2] tracking-[-0.01em] sm:text-[30px]">
+                    {f.t}
+                  </h3>
+                  <p className="mt-4 max-w-md text-[16px] leading-[1.6] text-[var(--color-ink-soft)]">
+                    {f.b}
+                  </p>
                 </div>
-                <h3 className="mt-4 text-[18px] font-medium tracking-tight">
-                  {card.t}
-                </h3>
-                <p className="mt-2 text-[14px] leading-[1.6] text-[var(--color-ink-soft)]">
-                  {card.b}
-                </p>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={shot(lang, FEATURE_SHOTS[i])}
+                  alt={`Wren Words: ${f.t}`}
+                  width={620}
+                  height={1201}
+                  loading="lazy"
+                  className="mx-auto h-auto w-full max-w-[290px]"
+                />
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Features with built objects */}
-      <section className="px-6 pt-24 sm:pt-28">
+      {/* Mac */}
+      <section className="border-y border-[var(--color-line)] bg-[var(--color-paper-soft)] px-6 py-24 sm:py-28">
         <div className="mx-auto max-w-6xl">
-          <SectionHeader kicker={c.featKicker} title={c.featTitle} intro={c.featIntro} />
-        </div>
-      </section>
-      <section className="px-6">
-        <div className="mx-auto max-w-6xl border-t border-[var(--color-line)]">
-          <FeatureRow
-            index="01"
-            title={c.features[0].t}
-            body={c.features[0].b}
-            object={<MemoryInject />}
-          />
-          <FeatureRow
-            index="02"
-            title={c.features[1].t}
-            body={c.features[1].b}
-            object={<ForgettingCurve />}
-            flip
-          />
-          <FeatureRow
-            index="03"
-            title={c.features[2].t}
-            body={c.features[2].b}
-            object={<RecastBubble />}
-          />
-          <FeatureRow
-            index="04"
-            title={c.features[3].t}
-            body={c.features[3].b}
-            object={<VoiceCost />}
-            flip
+          <SectionHeader kicker={c.macKicker} title={c.macTitle} intro={c.macBody} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={shot(lang, "mac-chat")}
+            alt={`Wren Words, Mac: ${c.features[3].t}`}
+            width={1600}
+            height={1000}
+            loading="lazy"
+            className="mx-auto mt-12 h-auto w-full max-w-4xl drop-shadow-[0_10px_34px_rgba(0,0,0,0.14)]"
           />
         </div>
       </section>
 
-      {/* How it works — the loop, expanded */}
-      <section
-        id="how"
-        className="border-b border-t border-[var(--color-line)] bg-[var(--color-paper-soft)] px-6 py-24 sm:py-28"
-      >
-        <div className="mx-auto max-w-6xl">
-          <SectionHeader kicker={c.howKicker} title={c.howTitle} intro={c.howIntro} />
-          <div className="mt-8">
-            <LoopDiagram />
-          </div>
-        </div>
-      </section>
-
-      {/* 8 protocols */}
+      {/* Languages */}
       <section className="border-b border-[var(--color-line)] px-6 py-24 sm:py-28">
         <div className="mx-auto max-w-6xl">
-          <SectionHeader
-            kicker={c.protoKicker}
-            title={c.protoTitle}
-            intro={c.protoIntro}
-          />
-          <div className="mt-12">
-            <ProtocolGrid />
-          </div>
+          <SectionHeader kicker={c.langKicker} title={c.langTitle} intro={c.langBody} />
+          <ul className="mt-12 border-t border-[var(--color-line)] sm:columns-2 sm:gap-14">
+            {[...LOCALES]
+              .sort((a, b) => Number(CHECKED.includes(b.code)) - Number(CHECKED.includes(a.code)))
+              .map((l) => (
+                <li
+                  key={l.code}
+                  className="flex break-inside-avoid items-baseline justify-between border-b border-[var(--color-line)] py-4"
+                >
+                  <span lang={l.code} className="text-[18px] font-medium tracking-tight">
+                    {l.label}
+                  </span>
+                  {!CHECKED.includes(l.code) && (
+                    <span className="code-mono text-[11px] uppercase tracking-[0.1em] text-[var(--color-ink-soft)]">
+                      {c.beta}
+                    </span>
+                  )}
+                </li>
+              ))}
+          </ul>
         </div>
       </section>
 
-      {/* Multilingual */}
+      {/* AI connection */}
       <section className="border-b border-[var(--color-line)] px-6 py-24 sm:py-28">
         <div className="mx-auto max-w-6xl">
-          <SectionHeader kicker={c.mlKicker} title={c.mlTitle} intro={c.mlIntro} />
-          <div className="mt-12">
-            <LanguageMatrix />
+          <SectionHeader kicker={c.aiKicker} title={c.aiTitle} />
+          <div className="mt-12 grid border-t border-l border-[var(--color-line)] sm:grid-cols-2">
+            {c.aiCards.map((card) => (
+              <div key={card.t} className="border-b border-r border-[var(--color-line)] p-8">
+                <h3 className="text-[20px] font-medium tracking-tight">{card.t}</h3>
+                <p className="mt-3 text-[15px] leading-[1.6] text-[var(--color-ink-soft)]">
+                  {card.b}
+                </p>
+              </div>
+            ))}
           </div>
+          <p className="mt-5 text-[15px] leading-[1.6] text-[var(--color-ink-soft)]">{c.aiNote}</p>
         </div>
       </section>
 
-      {/* Privacy line */}
+      {/* Privacy and Plus */}
       <section className="border-b border-[var(--color-line)] px-6 py-24 sm:py-28">
-        <div className="mx-auto max-w-6xl">
-          <div className="max-w-2xl">
-            <Kicker>{c.privKicker}</Kicker>
-            <h2 className="mt-5 text-[26px] font-medium leading-[1.15] tracking-[-0.02em] sm:text-[34px]">
-              {c.privTitle}
-            </h2>
-            <p className="mt-4 text-[16px] leading-[1.6] text-[var(--color-ink-soft)]">
-              {c.privBody}
-            </p>
-          </div>
+        <div className="mx-auto grid max-w-6xl gap-16 md:grid-cols-2 md:gap-14">
+          <SectionHeader kicker={c.privKicker} title={c.privTitle} intro={c.privBody} />
+          <SectionHeader kicker={c.plusKicker} title={c.plusTitle} intro={c.plusBody} />
         </div>
       </section>
 
-      {/* Download / CTA */}
+      {/* Download */}
       <section id="download" className="border-b border-[var(--color-line)] px-6 py-24 sm:py-28">
         <div className="mx-auto max-w-6xl">
-          <Kicker>{c.dlKicker}</Kicker>
+          <Kicker>{c.navDownload}</Kicker>
           <h2 className="mt-5 max-w-2xl text-[30px] font-medium leading-[1.1] tracking-[-0.02em] sm:text-[42px]">
             {c.dlTitle}
           </h2>
-          <p className="mt-4 max-w-xl text-[16px] leading-[1.6] text-[var(--color-ink-soft)]">
-            {c.dlBody}
-          </p>
-          <div className="mt-9 grid max-w-lg gap-px border-t border-l border-[var(--color-line)] sm:grid-cols-2">
-            <div className="flex items-center justify-between border-b border-r border-[var(--color-line)] bg-[var(--color-ink)] px-5 py-4 text-[var(--color-paper)]">
-              <div>
-                <div className="code-mono text-[10px] uppercase tracking-[0.12em] opacity-70">
-                  {c.dlDownloadLabel}
-                </div>
-                <div className="mt-1 text-[15px] font-medium">macOS</div>
-              </div>
-              <span className="code-mono text-[11px] uppercase tracking-[0.1em] opacity-70">
-                .dmg
-              </span>
-            </div>
-            <div className="flex items-center justify-between border-b border-r border-[var(--color-line)] px-5 py-4">
-              <div>
-                <div className="code-mono text-[10px] uppercase tracking-[0.12em] text-[var(--color-ink-soft)]">
-                  {c.dlRequiresLabel}
-                </div>
-                <div className="mt-1 text-[15px] font-medium">macOS 26+</div>
-              </div>
-              <span className="code-mono text-[11px] uppercase tracking-[0.1em] text-[var(--color-ink-soft)]">
-                Apple silicon
-              </span>
-            </div>
+          <div className="mt-9">
+            <DownloadButtons downloads={DOWNLOADS} />
           </div>
-          <p className="mt-5 font-mono text-[12px] uppercase tracking-[0.08em] text-[var(--color-ink-soft)]">
-            {c.dlFree}
-          </p>
+          <p className="mt-5 text-[14px] text-[var(--color-ink-soft)]">{c.dlRequires}</p>
         </div>
       </section>
 
@@ -356,9 +272,17 @@ export function WrenPage({ lang }: { lang: Lang }) {
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-2.5 text-center font-mono text-[12px] uppercase tracking-[0.08em] text-[var(--color-ink-soft)]">
           <span className="flex items-center gap-2.5">
             <WrenMark size={20} />
-            <span className="text-[var(--color-ink)]">Wren</span>
+            <span className="text-[var(--color-ink)]">Wren Words</span>
+          </span>
+          <span className="flex items-center gap-2.5">
+            {/* The privacy policy exists in English and Korean, support in English. */}
+            <a href={lang === "ko" ? "/ko/privacy" : "/privacy"} className="transition hover:text-[var(--color-ink)]">
+              {c.privacy}
+            </a>
             <span className="text-[var(--color-line)]">·</span>
-            <span>{c.footerTagline}</span>
+            <a href="/support" className="transition hover:text-[var(--color-ink)]">
+              {c.support}
+            </a>
           </span>
           <span className="flex items-center gap-2.5">
             <span>© <a href={company.baseUrl} className="transition hover:text-[var(--color-ink)]">DOIE LLC</a></span>

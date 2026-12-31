@@ -24,11 +24,11 @@ export const icdSnap: AppContent = {
     headline: { lead: "Every ICD-10-CM code,", accent: "offline." },
     subheadline:
       "Search 98,403 FY 2027 codes by name, abbreviation or code, copy one with a swipe, and keep the ones you use. Free, no ads, no account.",
-    heroShot: "/snap/icd-snap/creative/hero-phone.webp",
+    heroShot: "/snap/icd-snap/creative/hero-phone-102.webp",
     heroShotAlt:
-      "ICD Snap on iPhone: search results for type 2 diabetes with a swipe-to-copy action on the first result",
+      "ICD Snap on iPhone: search results for type 2 diabetes with a swipe-to-copy action on the second result, E11.42",
     desktopShot: "/snap/icd-snap/creative/hero-mac.webp",
-    shotNote: "Mac window shown in an optional Premium theme.",
+    shotNote: "Shown in optional Premium themes.",
     ctaNote: "Free · No ads · No account · iPhone, iPad, Mac & Windows",
     downloadNote:
       "Windows: if SmartScreen shows a warning, choose More info, then Run anyway.",
@@ -60,6 +60,19 @@ export const icdSnap: AppContent = {
           },
         ],
         note: "Peach Pink theme (optional Premium)",
+      },
+      {
+        title: "Browse by heading.",
+        body: "Open a category like E11 and go level by level, down to the billable code. Each group shows how many billable codes it holds.",
+        shots: [
+          {
+            src: "/snap/icd-snap/creative/browse-102.webp",
+            alt: "ICD Snap on iPhone: the E11 Type 2 diabetes mellitus heading with its groups, each showing how many billable codes it holds",
+            width: 520,
+            height: 1010,
+          },
+        ],
+        note: "On iPhone, iPad and Windows",
       },
       {
         title: "Saved codes stay current.",
@@ -97,7 +110,7 @@ export const icdSnap: AppContent = {
             height: 1010,
           },
           {
-            src: "/snap/icd-snap/creative/theme-sky.webp",
+            src: "/snap/icd-snap/creative/theme-sky-102.webp",
             alt: "ICD Snap on iPhone in the Sky Blue theme, showing a Diabetes Follow-up list",
             width: 520,
             height: 1010,
@@ -226,7 +239,7 @@ export const icdSnap: AppContent = {
     {
       platform: "Windows",
       channel: "direct",
-      url: "https://github.com/RangeAreaScent/ICD-Snap-releases/releases/download/v1.0.4/ICD.Snap_1.0.4_x64-setup.exe",
+      url: "https://github.com/RangeAreaScent/ICD-Snap-releases/releases/download/v1.0.5/ICD.Snap_1.0.5_x64-setup.exe",
     },
   ],
 
