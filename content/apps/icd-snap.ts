@@ -27,7 +27,7 @@ export const icdSnap: AppContent = {
     heroShot: "/snap/icd-snap/creative/hero-phone-102.webp",
     heroShotAlt:
       "ICD Snap on iPhone: search results for type 2 diabetes with a swipe-to-copy action on the second result, E11.42",
-    desktopShot: "/snap/icd-snap/creative/hero-mac.webp",
+    desktopShot: "/snap/icd-snap/creative/hero-mac-105.webp",
     shotNote: "Shown in optional Premium themes.",
     ctaNote: "Free · No ads · No account · iPhone, iPad, Mac & Windows",
     downloadNote:
@@ -53,8 +53,8 @@ export const icdSnap: AppContent = {
         body: "Search by name, abbreviation or code, with or without the dot. Matches are highlighted as you type, and a swipe copies the code.",
         shots: [
           {
-            src: "/snap/icd-snap/creative/t2dm.webp",
-            alt: "ICD Snap on Mac: a T2DM search lists E11.65, Type 2 diabetes mellitus with hyperglycemia, with the code detail beside it",
+            src: "/snap/icd-snap/creative/t2dm-105.webp",
+            alt: "ICD Snap on Mac: a T2DM search lists E11.9, Type 2 diabetes mellitus without complications, with the code detail beside it",
             width: 1400,
             height: 875,
           },
@@ -72,15 +72,15 @@ export const icdSnap: AppContent = {
             height: 1010,
           },
         ],
-        note: "On iPhone, iPad and Windows",
+        note: "On iPhone, iPad, Mac and Windows",
       },
       {
         title: "Saved codes stay current.",
         body: "Every October the code set changes. If a code you saved was retired, ICD Snap marks it \"Not in FY 2027\" so you don't copy it by mistake. Changed descriptions and billable flags update on their own.",
         shots: [
           {
-            src: "/snap/icd-snap/creative/saved.webp",
-            alt: "ICD Snap on Mac in a dark theme: a Back Pain collection with M54.50 selected",
+            src: "/snap/icd-snap/creative/saved-105.webp",
+            alt: "ICD Snap on Mac in a dark theme: a Back Pain Workup collection with M54.50 selected",
             width: 1400,
             height: 875,
           },
@@ -92,7 +92,7 @@ export const icdSnap: AppContent = {
         body: "Add private notes, star the codes you use, group them into your own lists, and export a list as PDF or CSV.",
         shots: [
           {
-            src: "/snap/icd-snap/creative/notes.webp",
+            src: "/snap/icd-snap/creative/notes-105.webp",
             alt: "ICD Snap on Mac: a favorites list with a private note on J45.909, unspecified asthma",
             width: 1400,
             height: 875,
@@ -136,7 +136,7 @@ export const icdSnap: AppContent = {
       "Search, copy and add notes without leaving the keyboard. On Mac, \u2318K opens commands, \u2318F focuses search and \u2318C copies the code.",
     shots: [
       {
-        src: "/snap/icd-snap/creative/keyboard.webp",
+        src: "/snap/icd-snap/creative/keyboard-105.webp",
         alt: "ICD Snap on Mac in a dark theme with the command palette open over a favorites list",
         caption: "Command palette",
         note: "Deep Charcoal theme (optional Premium)",
@@ -262,7 +262,7 @@ export const icdSnap: AppContent = {
       "ICD Snap",
     ],
     appleItunesAppId: "6801937357",
-    ogImage: "/snap/icd-snap/creative/og.jpg",
+    ogImage: "/snap/icd-snap/creative/og-105.jpg",
     faqSchema: true,
   },
 };
